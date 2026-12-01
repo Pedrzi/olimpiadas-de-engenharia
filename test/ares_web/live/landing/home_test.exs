@@ -3,6 +3,6 @@ defmodule AresWeb.LandingLive.HomeTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "BugsByte"
+    assert html_response(conn, 200) =~ "Olimpíadas da Engenharia"
   end
 end

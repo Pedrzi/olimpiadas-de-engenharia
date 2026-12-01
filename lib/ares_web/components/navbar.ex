@@ -23,7 +23,7 @@ defmodule AresWeb.Components.Navbar do
       class="z-60 flex w-full max-w-[1600px] h-24 items-center justify-between page-px py-3 sm:py-4 text-foreground font-inter fixed top-0 left-1/2 -translate-x-1/2 bg-glass backdrop-blur-sm transition-colors duration-300"
     >
       <.link class="flex items-center gap-2 sm:gap-4 hover:text-primary" navigate="/">
-        <img src="/images/brand/gub-logo-white.png" alt="BugsByte" class="h-14 w-auto" />
+        <img src="/images/brand/oe-logo.png" alt="Olimpíadas da Engenharia" class="h-14 w-auto" />
       </.link>
       <div>
         <div class="flex items-center gap-4 sm:gap-6">
@@ -177,11 +177,11 @@ defmodule AresWeb.Components.Navbar do
       >
         <header class="flex items-center gap-3 pb-6">
           <.link navigate="/" class="flex items-center">
-            <img src="/images/brand/cesium.svg" alt="CeSIUM" class="w-10 h-10" />
+            <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho SB" class="w-10 h-10" />
           </.link>
           <div class="flex flex-col leading-none">
-            <span class="uppercase font-jersey10 text-xs text-foreground">hackathon</span>
-            <span class="uppercase font-resegrg tracking-wide text-lg">bugsbyte</span>
+            <span class="uppercase font-jersey10 text-xs text-foreground">IEEE UMinho</span>
+            <span class="uppercase font-resegrg tracking-wide text-lg">Olimpíadas da Engenharia</span>
           </div>
         </header>
         <nav class="font-jersey10">

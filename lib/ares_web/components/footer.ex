@@ -12,8 +12,8 @@ defmodule AresWeb.Components.Footer do
     <footer class="flex flex-col gap-6 bg-background page-px py-8">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
         <div class="flex flex-col">
-          <span class="uppercase font-jersey10 text-sm text-foreground">hackathon</span>
-          <span class="uppercase font-jersey10 tracking-wide leading-none text-3xl">bugsbyte</span>
+          <span class="uppercase font-jersey10 text-sm text-foreground">IEEE UMinho</span>
+          <span class="uppercase font-jersey10 tracking-wide leading-none text-2xl">Olimpíadas da Engenharia</span>
         </div>
         <div class="flex items-center gap-4">
           <a

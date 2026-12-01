@@ -55,7 +55,7 @@ defmodule Ares.Billing do
                      method: "mbway",
                      phone_number: order_data["phone_number"]
                    },
-                   message: "CeSIUM - BugsByte 2026 Tickets",
+                   message: "IEEE UMinho SB - Olimpíadas da Engenharia 2026",
                    extra_fields: %{team_id: team_id}
                  }
                }

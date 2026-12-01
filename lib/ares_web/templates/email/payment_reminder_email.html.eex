@@ -4,7 +4,7 @@
     <link
       rel="preload"
       as="image"
-      href=<%= "#{@phx_host}/images/email/bugsbyte-logo.png" %>
+      href=<%= "#{@phx_host}/images/email/oe-logo.png" %>
     />
     <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
     <meta name="x-apple-disable-message-reformatting" />
@@ -49,8 +49,8 @@
                   style="padding-left:2.5rem;padding-right:2.5rem"
                 >
                   <img
-                    alt="BugsByte Logo"
-                    src=<%= "#{@phx_host}/images/email/bugsbyte-logo.png" %>
+                    alt="Olimpíadas da Engenharia Logo"
+                    src=<%= "#{@phx_host}/images/email/oe-logo.png" %>
                     style="margin-left:auto;margin-right:auto;width:100%;display:block;outline:none;border:none;text-decoration:none;filter:invert(0%)"
                   />
                 </div>
@@ -68,7 +68,7 @@
               A tua equipa está inscrita, mas ainda falta algo crucial:
               <b>o pagamento</b>. Neste momento, a inscrição da tua equipa não
               está confirmada e, se não efetuares o pagamento em breve, a tua
-              equipa vai perder o lugar na BugsByte.<!-- -->
+              equipa vai perder o lugar nas Olimpíadas da Engenharia.<!-- -->
             </p>
             <p
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
@@ -123,7 +123,7 @@
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
             >
               Até breve,<br /><span style="color:rgb(100,116,139)"
-                >Equipa da BugsByte</span
+                >Equipa das Olimpíadas da Engenharia</span
               >
             </p>
             <hr
@@ -154,7 +154,7 @@
               Your team is registered, but there&#x27;s one crucial thing
               missing: <b>payment</b>. Right now, your team&#x27;s registration
               isn&#x27;t confirmed, and if you don&#x27;t complete the payment
-              soon, your team will lose its spot at BugsByte.<!-- -->
+              soon, your team will lose its spot at the Olimpíadas da Engenharia.<!-- -->
             </p>
             <p
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
@@ -207,7 +207,7 @@
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
             >
               See you soon,<br /><span style="color:rgb(100,116,139)"
-                >BugsByte Team</span
+                >Olimpíadas da Engenharia Team</span
               >
             </p>
             <hr
