@@ -10,7 +10,7 @@ defmodule AresWeb.LandingLive.Faqs do
       answer: "Yes, all higher education students over 18 can participate in the event."
     },
     %{
-      question: "What is the cost to participate in the BugsByte Hackathon?",
+      question: "What is the cost to participate in the Olimpíadas da Engenharia?",
       answer:
         "The participation fee is just €5 per person, but don't worry—we've got you covered! Each participant will receive a special kit with goodies, and we'll provide all the food throughout the event."
     },
@@ -46,7 +46,7 @@ defmodule AresWeb.LandingLive.Faqs do
     %{
       question: "What am I going to eat during the event?",
       answer:
-        "All food is provided by the BugsByte organization, including breakfast, lunch, an afternoon snack, and dinner. You're welcome to bring your own snacks for the day and night, but ordering food from services like Uber Eats or Glovo is not allowed."
+        "All food is provided by the Olimpíadas da Engenharia organization, including breakfast, lunch, an afternoon snack, and dinner. You're welcome to bring your own snacks for the day and night, but ordering food from services like Uber Eats or Glovo is not allowed."
     }
   ]
 

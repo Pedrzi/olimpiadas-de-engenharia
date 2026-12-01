@@ -22,22 +22,22 @@
   We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
   on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
 @plugin "../vendor/daisyui-theme" {
-  name: "dark";
-  default: "dark";
-  color-scheme: "dark";
-  prefersdark: true;
-  --color-base-100: oklch(0% 0 0);
-  --color-base-200: oklch(23.26% 0.014 253.1);
-  --color-base-300: oklch(21.15% 0.012 254.09);
-  --color-base-content: oklch(97.807% 0.029 256.847);
-  --color-primary: #66B22E;
+  name: "light";
+  default: "light";
+  color-scheme: "light";
+  prefersdark: false;
+  --color-base-100: #F7F7FC;
+  --color-base-200: #F0EFF8;
+  --color-base-300: #E4E2F0;
+  --color-base-content: #201C3C;
+  --color-primary: #4937A5;
   --color-primary-content: oklch(98% 0.003 247.858);
-  --color-secondary: #2C0640;
-  --color-secondary-content: oklch(94% 0.028 342.258);
-  --color-accent: oklch(77% 0.152 181.912);
-  --color-accent-content: oklch(38% 0.063 188.416);
-  --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-secondary: #211A65;
+  --color-secondary-content: oklch(98% 0.003 247.858);
+  --color-accent: #4E62D7;
+  --color-accent-content: oklch(98% 0.003 247.858);
+  --color-neutral: #211A65;
+  --color-neutral-content: oklch(98% 0.003 247.858);
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -98,21 +98,21 @@
 }
 
 @theme {
-  --color-primary: #66B22E;
+  --color-primary: #4937A5;
 
   /* Neutrals, tinted towards the primary hue. Use these instead of
      black/white/gray shades so every surface stays consistent. */
-  --color-background: oklch(0% 0 0);
-  --color-foreground: oklch(98% 0.005 135);
-  --color-surface: oklch(14% 0 0);
-  --color-surface-hover: oklch(20% 0 0);
-  --color-line: oklch(30% 0 0);
-  --color-muted: oklch(78% 0.02 135);
-  --color-subtle: oklch(60% 0.02 135);
-  --color-overlay: oklch(0% 0 0 / 0.85);
-  --color-glass: oklch(0% 0 0 / 0.5);
-  --color-field: oklch(98% 0.005 135);
-  --color-field-content: oklch(0% 0 0);
+  --color-background: #F7F7FC;
+  --color-foreground: #201C3C;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F0EFF8;
+  --color-line: #E4E2F0;
+  --color-muted: #5E5A7A;
+  --color-subtle: #8A87A3;
+  --color-overlay: oklch(100% 0 0 / 0.85);
+  --color-glass: oklch(100% 0 0 / 0.85);
+  --color-field: oklch(100% 0 0);
+  --color-field-content: #201C3C;
 
   --font-resegrg: "Resegrg", sans-serif;
   --font-jersey10: "Jersey 10", monospace;
@@ -251,7 +251,7 @@
 }
 
 .input {
-  @apply bg-field text-field-content text-sm;
+  @apply bg-field text-field-content text-sm border-line;
 }
 
 .textarea {
@@ -271,7 +271,7 @@
 }
 
 .checkbox:checked {
-  @apply bg-primary border-transparent text-foreground;
+  @apply bg-primary border-transparent text-white;
 }
 
 .alert {

@@ -4,7 +4,7 @@
     <link
       rel="preload"
       as="image"
-      href=<%= "#{@phx_host}/images/email/bugsbyte-logo.png" %>
+      href=<%= "#{@phx_host}/images/email/oe-logo.png" %>
     />
     <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
     <meta name="x-apple-disable-message-reformatting" />
@@ -49,8 +49,8 @@
                   style="padding-left:2.5rem;padding-right:2.5rem"
                 >
                   <img
-                    alt="BugsByte Logo"
-                    src=<%= "#{@phx_host}/images/email/bugsbyte-logo.png" %>
+                    alt="Olimpíadas da Engenharia Logo"
+                    src=<%= "#{@phx_host}/images/email/oe-logo.png" %>
                     style="margin-left:auto;margin-right:auto;width:100%;display:block;outline:none;border:none;text-decoration:none;filter:invert(0%)"
                   />
                 </div>
@@ -65,7 +65,7 @@
             <p
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
             >
-              Estás tão perto de fazer parte da BugsByte! No entanto, falta uma
+              Estás tão perto de fazer parte das Olimpíadas da Engenharia! No entanto, falta uma
               coisa: <b>uma equipa</b>. Neste momento, a tua inscrição não é
               válida e, se não te juntares ou criares uma equipa em breve, vais
               perder o teu lugar.<!-- -->
@@ -123,7 +123,7 @@
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
             >
               Até breve,<br /><span style="color:rgb(100,116,139)"
-                >Equipa da BugsByte</span
+                >Equipa das Olimpíadas da Engenharia</span
               >
             </p>
             <hr
@@ -151,7 +151,7 @@
             <p
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
             >
-              You&#x27;re so close to being part of BugsByte! However,
+              You&#x27;re so close to being part of the Olimpíadas da Engenharia! However,
               there&#x27;s one thing missing: <b>a team</b>. Right now, your
               registration isn&#x27;t valid, and if you don&#x27;t join or
               create a team soon, you&#x27;ll lose your spot.<!-- -->
@@ -209,7 +209,7 @@
               style="font-size:16px;line-height:26px;margin:16px 0;padding:0 16px"
             >
               See you soon,<br /><span style="color:rgb(100,116,139)"
-                >BugsByte Team</span
+                >Olimpíadas da Engenharia Team</span
               >
             </p>
             <hr

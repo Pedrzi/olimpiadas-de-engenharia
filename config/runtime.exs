@@ -21,7 +21,7 @@ if System.get_env("PHX_SERVER") do
 end
 
 config :ares,
-  from_email_name: System.get_env("FROM_EMAIL_NAME") || "BugsByte",
+  from_email_name: System.get_env("FROM_EMAIL_NAME") || "Olimpíadas da Engenharia",
   from_email_address: System.get_env("FROM_EMAIL_ADDRESS") || "no-reply@bugsbyte.org"
 
 config :ares, Ares.Billing,
