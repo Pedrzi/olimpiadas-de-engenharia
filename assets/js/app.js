@@ -24,11 +24,12 @@ import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/ares"
 import topbar from "../vendor/topbar"
-import { FaqToggle, HeaderScroll } from './hooks';
+import { HeaderScroll, QrScanner, ToolTimer } from './hooks';
 
 const hooks = {
-  FaqToggle,
   HeaderScroll,
+  QrScanner,
+  ToolTimer,
   ...colocatedHooks
 }
 

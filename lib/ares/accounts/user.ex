@@ -32,6 +32,9 @@ defmodule Ares.Accounts.User do
   def admin?(%{type: :admin}), do: true
   def admin?(_), do: false
 
+  def staff?(%{type: type}) when type in [:staff, :admin], do: true
+  def staff?(_), do: false
+
   def changeset(user, attrs) do
     user
     |> cast(attrs, [

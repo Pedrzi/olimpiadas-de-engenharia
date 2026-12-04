@@ -1,14 +1,14 @@
 <div class="max-w-5xl mx-auto page-px pt-8 pb-8 sm:pb-12 md:pb-16">
   <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 mt-16 mb-12 text-center sm:text-left">
     <div class="size-24 sm:size-32 shrink-0 rounded-full bg-gradient-to-bl from-primary to-darkest-pink flex items-center justify-center shadow-2xl">
-      <span class="text-5xl sm:text-6xl font-bold">
-        {String.first(@user.name)}
-      </span>
+      <span class="text-5xl sm:text-6xl font-bold">{String.first(@user.name)}</span>
     </div>
+
     <div class="min-w-0">
       <h1 class="text-5xl md:text-6xl lg:text-7xl font-jersey10 mb-2 break-words">
         {@user.name}
       </h1>
+
       <p class="text-xl sm:text-2xl text-muted break-all">{@user.email}</p>
     </div>
   </div>
@@ -37,8 +37,10 @@
         <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
           <div class="mb-4 md:mb-0">
             <h3 class="text-3xl font-jersey10 mb-2">{@user.team.name}</h3>
+
             <p class="text-lg text-foreground">{@user.team.description}</p>
           </div>
+
           <div :if={@user.team.payment_status == :paid}>
             <div class="font-inter text-green-400 flex flex-row items-center gap-2 text-xl">
               <.icon name="hero-check-circle" class="w-6 h-6" />
@@ -58,12 +60,15 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <div>
           <p class="text-sm text-muted mb-1">Experience Level</p>
+
           <p class="font-bold text-foreground capitalize text-lg">
             {@user.team.experience_level}
           </p>
         </div>
+
         <div>
           <p class="text-sm text-muted mb-1">Members</p>
+
           <p class="font-bold text-foreground text-lg flex flex-row gap-4">
             {length(@user.team.members)}/5
             <span
@@ -79,6 +84,7 @@
 
       <div>
         <h4 class="text-2xl mb-4 font-jersey10 uppercase">Team Members:</h4>
+
         <div class="space-y-3">
           <%= for member <- @user.team.members do %>
             <div class="bg-surface rounded-lg p-4">
@@ -88,8 +94,10 @@
                     {first_last_name(member.name)}
                     <.icon :if={@user.team.leader_id == member.id} name="hero-star" />
                   </p>
+
                   <p class="text-muted break-all">{member.email}</p>
                 </div>
+
                 <%= if member.id == @user.id do %>
                   <span class="bg-primary text-background text-xl font-bold px-3 py-1 rounded font-jersey10 uppercase">
                     You!
@@ -111,6 +119,7 @@
         <p class="text-lg text-muted mb-6">
           To participate in the event, you need to join or create a team.
         </p>
+
         <.button
           variant="primary"
           navigate={~p"/app/team-formation"}
@@ -121,11 +130,22 @@
     </div>
   <% end %>
 
+  <div class="font-inter mb-10">
+    <h2 class="text-3xl font-jersey10 uppercase mb-4">O Meu QR Code</h2>
+
+    <p class="text-sm text-muted mb-4">
+      Apresenta este QR Code na banca para descontar Olímpicos ou requisitar ferramentas.
+    </p>
+    <.participant_qr user={@user} />
+  </div>
+
   <div class="font-inter">
     <h2 class="text-3xl font-jersey10 uppercase">Upload your CV</h2>
+
     <%= if @user.cv do %>
       <div class="flex items-center gap-4 mt-2">
         <p class="text-sm text-muted">Current: {@user.cv.file_name}</p>
+
         <button
           type="button"
           class="text-sm text-primary underline cursor-pointer"
@@ -149,7 +169,6 @@
         id="cv-uploader"
         uploaders={@uploads}
       />
-
       <.button
         variant="primary"
         phx-disable-with="Saving..."
@@ -157,7 +176,6 @@
         disabled={@cv_uploading || @cv_upload_error}
         text="Save"
       />
-
       <%= if @cv_upload_error do %>
         <p class="text-sm text-primary mt-2">
           There was a problem with the uploaded CV. Please remove and re-upload or try a different file.
