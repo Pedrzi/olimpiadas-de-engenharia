@@ -426,4 +426,53 @@ defmodule AresWeb.UserAuthTest do
       }
     end
   end
+
+  describe "on_mount :require_staff" do
+    test "allows staff and admin users", %{conn: conn, user: user} do
+      for role <- [:staff, :admin] do
+        updated_user = user |> Ecto.Changeset.change(type: role) |> Ares.Repo.update!()
+        user_token = Accounts.generate_user_session_token(updated_user)
+        session = conn |> put_session(:user_token, user_token) |> get_session()
+
+        socket = %LiveView.Socket{
+          endpoint: AresWeb.Endpoint,
+          assigns: %{__changed__: %{}, flash: %{}}
+        }
+
+        assert {:cont, updated_socket} =
+                 UserAuth.on_mount(:require_staff, %{}, session, socket)
+
+        assert updated_socket.assigns.current_scope.user.id == updated_user.id
+      end
+    end
+
+    test "redirects attendee users to /app/profile", %{conn: conn, user: user} do
+      user_token = Accounts.generate_user_session_token(user)
+      session = conn |> put_session(:user_token, user_token) |> get_session()
+
+      socket = %LiveView.Socket{
+        endpoint: AresWeb.Endpoint,
+        assigns: %{__changed__: %{}, flash: %{}}
+      }
+
+      assert {:halt, updated_socket} =
+               UserAuth.on_mount(:require_staff, %{}, session, socket)
+
+      assert updated_socket.redirected == {:redirect, %{status: 302, to: ~p"/app/profile"}}
+    end
+
+    test "redirects unauthenticated users to /log-in", %{conn: conn} do
+      session = conn |> get_session()
+
+      socket = %LiveView.Socket{
+        endpoint: AresWeb.Endpoint,
+        assigns: %{__changed__: %{}, flash: %{}}
+      }
+
+      assert {:halt, updated_socket} =
+               UserAuth.on_mount(:require_staff, %{}, session, socket)
+
+      assert updated_socket.redirected == {:redirect, %{status: 302, to: ~p"/log-in"}}
+    end
+  end
 end

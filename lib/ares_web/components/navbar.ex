@@ -29,25 +29,6 @@ defmodule AresWeb.Components.Navbar do
         <div class="flex items-center gap-4 sm:gap-6">
           <nav class="hidden sm:block">
             <ul class="flex items-center gap-4 lg:gap-6">
-              <!--<li>
-                <.link
-                  class="hover:text-primary transition-colors"
-                  target="_blank"
-                  href="/docs/survival-guide.pdf"
-                >
-                  Survival Guide
-                </.link>
-              </li> -->
-              <li>
-                <.link class="hover:text-primary transition-colors" navigate="/faqs">
-                  FAQs
-                </.link>
-              </li>
-              <li>
-                <.link class="hover:text-primary transition-colors" navigate="/gallery">
-                  Gallery
-                </.link>
-              </li>
               <li>
                 <.link
                   class="hover:text-primary transition-colors"
@@ -57,23 +38,7 @@ defmodule AresWeb.Components.Navbar do
                   Teams
                 </.link>
               </li>
-              <li>
-                <.link
-                  class="hover:text-primary transition-colors"
-                  target="_blank"
-                  href="/docs/regulation.pdf"
-                >
-                  Regulation
-                </.link>
-              </li>
-              <li>
-                <.link
-                  class="hover:text-primary transition-colors"
-                  href="https://2025.bugsbyte.org/"
-                >
-                  Previous edition
-                </.link>
-              </li>
+
               <li class="relative">
                 <%= if @user do %>
                   <button
@@ -95,6 +60,15 @@ defmodule AresWeb.Components.Navbar do
                     >
                       View Profile
                     </.link>
+                    <%= if User.staff?(@user) do %>
+                      <.link
+                        navigate="/staff"
+                        class="block px-4 py-2 text-foreground hover:bg-surface-hover transition-colors"
+                      >
+                        Painel Staff
+                      </.link>
+                    <% end %>
+
                     <%= if User.admin?(@user) do %>
                       <.link
                         navigate="/backoffice/dashboard"
@@ -103,6 +77,7 @@ defmodule AresWeb.Components.Navbar do
                         Backoffice
                       </.link>
                     <% end %>
+
                     <.link
                       navigate="/users/settings"
                       class="block px-4 py-2 text-foreground hover:bg-surface-hover rounded-t-lg transition-colors"
@@ -139,6 +114,7 @@ defmodule AresWeb.Components.Navbar do
               </li>
             </ul>
           </nav>
+
           <button
             id="open-nav-button"
             type="button"
@@ -171,6 +147,7 @@ defmodule AresWeb.Components.Navbar do
         phx-click={hide_mobile_menu()}
       >
       </div>
+
       <div
         id="mobile-menu"
         class="relative w-full h-dvh flex flex-col page-px pt-10 pb-6 text-foreground font-inter bg-overlay backdrop-blur-md rounded-b-lg"
@@ -184,41 +161,9 @@ defmodule AresWeb.Components.Navbar do
             <span class="uppercase font-resegrg tracking-wide text-lg">Olimpíadas da Engenharia</span>
           </div>
         </header>
+
         <nav class="font-jersey10">
           <ul class="flex flex-col">
-            <li>
-              <a
-                class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
-                target="_blank"
-                href="/docs/regulation.pdf"
-              >
-                Regulation
-              </a>
-            </li>
-            <li>
-              <a
-                class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
-                href="/faqs"
-              >
-                FAQs
-              </a>
-            </li>
-            <li>
-              <a
-                class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
-                href="/gallery"
-              >
-                Gallery
-              </a>
-            </li>
-            <li>
-              <.link
-                class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
-                href="https://2025.bugsbyte.org/"
-              >
-                Previous edition
-              </.link>
-            </li>
             <li>
               <.link
                 class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
@@ -228,6 +173,18 @@ defmodule AresWeb.Components.Navbar do
                 Team formation
               </.link>
             </li>
+
+            <%= if User.staff?(@user) do %>
+              <li>
+                <.link
+                  navigate="/staff"
+                  class="block py-2 text-left text-3xl sm:text-4xl font-semibold hover:text-primary transition-colors"
+                >
+                  Painel Staff
+                </.link>
+              </li>
+            <% end %>
+
             <%= if User.admin?(@user) do %>
               <li>
                 <.link
@@ -293,6 +250,7 @@ defmodule AresWeb.Components.Navbar do
               </.link>
             <% end %>
           <% end %>
+
           <%= if @user do %>
             <div class="flex items-center gap-4 text-sm text-muted">
               <.link navigate="/users/settings" class="hover:text-primary transition-colors">

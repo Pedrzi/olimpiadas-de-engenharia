@@ -52,8 +52,6 @@ defmodule AresWeb.Router do
     live_session :default,
       on_mount: [{AresWeb.UserAuth, :mount_current_scope}] do
       live "/", LandingLive.Home, :index
-      live "/faqs", LandingLive.Faqs, :index
-      live "/gallery", LandingLive.Gallery, :index
 
       live "/register", UserLive.Registration, :new
       live "/log-in", UserLive.Login, :new
@@ -70,6 +68,7 @@ defmodule AresWeb.Router do
         live "/app/payment/:id", AppLive.PaymentStatus, :index
         live "/users/settings", UserLive.Settings, :edit
         live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
+        live "/staff", StaffLive.Index, :index
 
         scope "/backoffice", BackofficeLive do
           live "/event_settings", EventSettings, :index

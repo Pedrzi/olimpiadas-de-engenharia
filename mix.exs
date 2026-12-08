@@ -75,6 +75,7 @@ defmodule Ares.MixProject do
       {:phoenix_swoosh, "~> 1.0"},
       {:waffle_ecto, "~> 0.0"},
       {:waffle, "~> 1.1.9"},
+      {:eqrcode, "~> 0.1.10"},
       {:credo, "~> 1.7.12", only: [:dev, :test], runtime: false}
     ]
   end

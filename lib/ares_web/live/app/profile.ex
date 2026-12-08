@@ -7,6 +7,7 @@ defmodule AresWeb.AppLive.Profile do
   alias Ares.Accounts.User
   alias Ares.Teams
   alias AresWeb.Components.CVUploader
+  import AresWeb.Components.QrCode
 
   @impl true
   def mount(_params, _session, %{assigns: %{current_scope: %{user: user}}} = socket)

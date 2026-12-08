@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "html5-qrcode": "^2.3.8",
     "tailwindcss": "^4.1.18"
   }
 }
