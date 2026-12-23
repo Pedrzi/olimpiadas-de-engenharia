@@ -31,7 +31,7 @@ defmodule AresWeb.UserAuth do
 
   @doc """
   Logs the user in.
-
+  
   Redirects to the session's `:user_return_to` path
   or falls back to the `signed_in_path/1`.
   """
@@ -45,7 +45,7 @@ defmodule AresWeb.UserAuth do
 
   @doc """
   Logs the user out.
-
+  
   It clears all session data for safety. See renew_session.
   """
   def log_out_user(conn) do
@@ -64,7 +64,7 @@ defmodule AresWeb.UserAuth do
 
   @doc """
   Authenticates the user by looking into the session and remember me token.
-
+  
   Will reissue the session token if it is older than the configured age.
   """
   def fetch_current_scope_for_user(conn, _opts) do
@@ -145,10 +145,14 @@ defmodule AresWeb.UserAuth do
   #
   defp renew_session(conn, _user) do
     delete_csrf_token()
+    locale = get_session(conn, :locale)
 
-    conn
-    |> configure_session(renew: true)
-    |> clear_session()
+    conn =
+      conn
+      |> configure_session(renew: true)
+      |> clear_session()
+
+    if locale, do: put_session(conn, :locale, locale), else: conn
   end
 
   defp maybe_write_remember_me_cookie(conn, token, %{"remember_me" => "true"}, _),
@@ -184,32 +188,32 @@ defmodule AresWeb.UserAuth do
 
   @doc """
   Handles mounting and authenticating the current_scope in LiveViews.
-
+  
   ## `on_mount` arguments
-
+  
     * `:mount_current_scope` - Assigns current_scope
       to socket assigns based on user_token, or nil if
       there's no user_token or no matching user.
-
+  
     * `:require_authenticated` - Authenticates the user from the session,
       and assigns the current_scope to socket assigns based
       on user_token.
       Redirects to login page if there's no logged user.
-
+  
   ## Examples
-
+  
   Use the `on_mount` lifecycle macro in LiveViews to mount or authenticate
   the `current_scope`:
-
+  
       defmodule AresWeb.PageLive do
         use AresWeb, :live_view
-
+  
         on_mount {AresWeb.UserAuth, :mount_current_scope}
         ...
       end
-
+  
   Or use the `live_session` of your router to invoke the on_mount callback:
-
+  
       live_session :authenticated, on_mount: [{AresWeb.UserAuth, :require_authenticated}] do
         live "/profile", ProfileLive, :index
       end

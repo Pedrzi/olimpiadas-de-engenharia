@@ -97,7 +97,7 @@ defmodule AresWeb.AppLive.Schedule do
   defp category_label(:challenge), do: "Desafio"
   defp category_label(:break), do: "Pausa"
   defp category_label(:workshop), do: "Workshop"
-  defp category_label(:fair), do: "Feira"
+  defp category_label(:fair), do: gettext("Dia do Emprego")
   defp category_label(:other), do: "Evento"
 
   defp category_class(:talk), do: "bg-sky-100 text-sky-700"

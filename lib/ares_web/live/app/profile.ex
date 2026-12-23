@@ -44,10 +44,10 @@ defmodule AresWeb.AppLive.Profile do
         {:noreply,
          socket
          |> assign(user: updated_user)
-         |> put_flash(:info, "CV removed.")}
+         |> put_flash(:info, gettext("CV removido."))}
 
       {:error, _reason} ->
-        {:noreply, put_flash(socket, :error, "Could not remove CV.")}
+        {:noreply, put_flash(socket, :error, gettext("Não foi possível remover o CV."))}
     end
   end
 
@@ -66,20 +66,30 @@ defmodule AresWeb.AppLive.Profile do
     user = socket.assigns.user
 
     if socket.assigns.cv_uploading do
-      {:noreply, socket |> put_flash(:error, "CV upload still in progress. Please wait.")}
+      {:noreply,
+       socket
+       |> put_flash(
+         :error,
+         gettext("O carregamento do CV ainda está em curso. Por favor aguarda.")
+       )}
     else
       case consume_pdf_data(socket, {:ok, user}) do
         {:ok, %Accounts.User{} = updated_user} ->
           {:noreply,
            socket
            |> assign(user: updated_user)
-           |> put_flash(:info, "CV uploaded successfully.")}
+           |> put_flash(:info, gettext("CV carregado com sucesso."))}
 
         {:ok, _} ->
-          {:noreply, put_flash(socket, :info, "Nothing to upload.")}
+          {:noreply, put_flash(socket, :info, gettext("Nada para carregar."))}
 
         {:error, reason} ->
-          {:noreply, put_flash(socket, :error, "CV upload failed: #{inspect(reason)}")}
+          {:noreply,
+           put_flash(
+             socket,
+             :error,
+             gettext("Falha ao carregar o CV: %{reason}", reason: inspect(reason))
+           )}
       end
     end
   end

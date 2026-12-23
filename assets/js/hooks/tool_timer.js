@@ -22,6 +22,16 @@ export const ToolTimer = {
 
   startTimer() {
     this.clearTimer();
+
+    const expiresAt = this.el.dataset.expiresAt;
+    if (expiresAt) {
+      const expiresMs = Date.parse(expiresAt);
+      if (Number.isNaN(expiresMs)) return;
+
+      this.runCountdown(() => Math.max(0, Math.ceil((expiresMs - Date.now()) / 1000)));
+      return;
+    }
+
     const startedAt = this.el.dataset.startedAt;
     if (!startedAt) return;
 
@@ -32,26 +42,46 @@ export const ToolTimer = {
     const durationSeconds = rawDuration ? Number.parseInt(rawDuration, 10) : null;
     const hasCountdown = Number.isFinite(durationSeconds) && durationSeconds > 0;
 
+    if (hasCountdown) {
+      this.runCountdown(() => {
+        const elapsed = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+        return Math.max(0, durationSeconds - elapsed);
+      });
+      return;
+    }
+
     const tick = () => {
       const elapsed = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+      this.el.textContent = formatElapsed(elapsed);
+    };
 
-      if (hasCountdown) {
-        const remaining = Math.max(0, durationSeconds - elapsed);
-        this.el.textContent = formatCountdown(remaining);
+    tick();
+    this.intervalId = window.setInterval(tick, 1000);
+  },
 
-        if (remaining === 0) {
-          this.el.dataset.state = "expired";
-          this.clearTimer();
-          return true;
-        } else if (remaining <= 120) {
-          this.el.dataset.state = "warning";
-        } else {
-          this.el.dataset.state = "ok";
-        }
-        return false;
+  runCountdown(getRemainingSeconds) {
+    const expiredLabel = this.el.dataset.expiredLabel || "Expirado";
+
+    const tick = () => {
+      const remaining = getRemainingSeconds();
+
+      if (remaining <= 0) {
+        this.el.textContent = expiredLabel;
+        this.el.dataset.state = "expired";
+        this.el.classList.add("text-red-500");
+        this.clearTimer();
+        return true;
       }
 
-      this.el.textContent = formatElapsed(elapsed);
+      this.el.textContent = formatCountdown(remaining);
+      this.el.classList.remove("text-red-500");
+
+      if (remaining <= 120) {
+        this.el.dataset.state = "warning";
+      } else {
+        this.el.dataset.state = "ok";
+      }
+
       return false;
     };
 

@@ -1,6 +1,6 @@
 defmodule AresWeb.StaffLive.Index do
   @moduledoc """
-  Staff bench screen for debiting Olímpicos and managing tool checkouts/returns.
+  Staff bench screen for debiting Olímpicos (material sales) and managing tool checkouts/returns.
   """
   use AresWeb, :app_view
 
@@ -15,7 +15,16 @@ defmodule AresWeb.StaffLive.Index do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok, reset_state(socket)}
+    current_user = socket.assigns.current_scope.user
+
+    {:ok,
+     socket
+     |> assign(:current_user, current_user)
+     |> assign(:materials, mock_materials())
+     |> assign(:recent_sales, [])
+     |> assign(:tools, mock_tools())
+     |> assign(:active_loans, [])
+     |> reset_state()}
   end
 
   @impl true
@@ -32,7 +41,6 @@ defmodule AresWeb.StaffLive.Index do
      socket
      |> reset_state()
      |> assign(:mode, :tools)
-     |> assign(:tool_step, :scan_tool)
      |> push_event("qr_scanner_reset", %{})}
   end
 
@@ -50,20 +58,20 @@ defmodule AresWeb.StaffLive.Index do
       socket
       |> reset_state()
       |> assign(:mode, mode)
-      |> assign(:tool_step, if(mode == :tools, do: :scan_tool, else: nil))
       |> push_event("qr_scanner_reset", %{})
 
     {:noreply, socket}
   end
 
-  def handle_event("qr_scanned", %{"code" => code}, %{assigns: %{mode: :debit}} = socket) do
+  def handle_event("qr_scanned", %{"code" => code}, %{assigns: %{mode: mode}} = socket)
+      when mode in [:debit, :tools] do
     case decode_participant(code) do
       {:ok, user, team} ->
         {:noreply,
          socket
          |> assign(:scanned_user, user)
          |> assign(:scanned_team, team)
-         |> put_flash(:info, "Participante identificado: #{user.name}")}
+         |> put_flash(:info, gettext("Participante identificado: %{name}", name: user.name))}
 
       {:error, reason} ->
         {:noreply,
@@ -73,131 +81,189 @@ defmodule AresWeb.StaffLive.Index do
     end
   end
 
-  def handle_event(
-        "qr_scanned",
-        %{"code" => code},
-        %{assigns: %{mode: :tools, tool_step: :scan_tool}} = socket
-      ) do
-    case QrCodes.decode_qr(code) do
-      {:ok, {:tool, %{tool_id: tool_id}}} ->
-        {:noreply,
-         socket
-         |> assign(:scanned_tool_id, to_string(tool_id))
-         |> assign(:tool_step, :scan_participant)
-         |> put_flash(:info, "Ferramenta lida (#{tool_id}). Agora lê o QR do aluno.")
-         |> push_event("qr_scanner_reset", %{})}
-
-      {:ok, {:raw, raw_id}} ->
-        {:noreply,
-         socket
-         |> assign(:scanned_tool_id, raw_id)
-         |> assign(:tool_step, :scan_participant)
-         |> put_flash(:info, "Ferramenta lida (#{raw_id}). Agora lê o QR do aluno.")
-         |> push_event("qr_scanner_reset", %{})}
-
-      {:ok, _other} ->
-        {:noreply,
-         socket
-         |> put_flash(:error, "Esse QR não pertence a uma ferramenta.")
-         |> push_event("qr_scanner_reset", %{})}
-
-      {:error, reason} ->
-        {:noreply,
-         socket
-         |> put_flash(:error, format_scan_error(reason))
-         |> push_event("qr_scanner_reset", %{})}
-    end
-  end
-
-  def handle_event(
-        "qr_scanned",
-        %{"code" => code},
-        %{assigns: %{mode: :tools, tool_step: :scan_participant}} = socket
-      ) do
-    case decode_participant(code) do
-      {:ok, user, team} ->
-        {:noreply,
-         socket
-         |> assign(:scanned_user, user)
-         |> assign(:scanned_team, team)
-         |> assign(:tool_step, :ready)
-         |> put_flash(:info, "Aluno identificado: #{user.name}")}
-
-      {:error, reason} ->
-        {:noreply,
-         socket
-         |> put_flash(:error, format_scan_error(reason))
-         |> push_event("qr_scanner_reset", %{})}
-    end
-  end
-
-  def handle_event(
-        "confirm_debit",
-        %{"debit" => %{"valor" => valor_str, "descricao" => desc}},
-        socket
-      ) do
+  def handle_event("confirm_debit", %{"debit" => %{"material_id" => material_id}}, socket) do
     team = socket.assigns.scanned_team
-    descricao = String.trim(desc)
+    user = socket.assigns.scanned_user
 
-    with {valor, ""} when valor > 0 <- Integer.parse(String.trim(valor_str)),
-         true <- descricao != "",
-         %Team{} <- team do
-      case apply_team_debit(team, valor, descricao) do
-        {:ok, message} ->
-          {:noreply,
-           socket
-           |> reset_state()
-           |> assign(:mode, :debit)
-           |> put_flash(:info, message)
-           |> push_event("qr_scanner_reset", %{})}
+    material =
+      Enum.find(socket.assigns.materials, &(&1.id == material_id and &1.stock > 0))
 
-        {:error, message} ->
-          {:noreply, put_flash(socket, :error, message)}
-      end
-    else
-      nil ->
-        {:noreply, put_flash(socket, :error, "O participante não pertence a nenhuma equipa.")}
-
-      false ->
-        {:noreply, put_flash(socket, :error, "Indica uma descrição válida (ex.: 25 - Arduíno).")}
-
-      _ ->
+    cond do
+      is_nil(team) ->
         {:noreply,
-         put_flash(socket, :error, "O valor em Olímpicos tem de ser um número inteiro positivo.")}
+         put_flash(socket, :error, gettext("O participante não pertence a nenhuma equipa."))}
+
+      is_nil(material) ->
+        {:noreply,
+         put_flash(socket, :error, gettext("Seleciona um material disponível em stock."))}
+
+      true ->
+        staff_id = socket.assigns.current_user.id
+
+        # credo:disable-for-next-line
+        # TODO(DB): substituir por Ecto.Multi quando o Pedro criar materials, transactions e saldo_olimpicos
+        updated_materials =
+          Enum.map(socket.assigns.materials, fn item ->
+            if item.id == material.id, do: %{item | stock: item.stock - 1}, else: item
+          end)
+
+        sale = %{
+          id: System.unique_integer([:positive]),
+          material_id: material.id,
+          material_name: material.name,
+          price: material.price,
+          user_id: user && user.id,
+          user_name: user && user.name,
+          team_name: team.name,
+          staff_id: staff_id
+        }
+
+        {:noreply,
+         socket
+         |> assign(:materials, updated_materials)
+         |> assign(:recent_sales, [sale | socket.assigns.recent_sales])
+         |> reset_state()
+         |> assign(:mode, :debit)
+         |> put_flash(
+           :info,
+           gettext(
+             "Venda registada: %{material} para %{team} (-%{price} Olímpicos). Stock restante: %{stock}.",
+             material: material.name,
+             team: team.name,
+             price: material.price,
+             stock: material.stock - 1
+           )
+         )
+         |> push_event("qr_scanner_reset", %{})}
     end
   end
 
-  def handle_event("confirm_tool_action", _params, socket) do
-    tool_id = socket.assigns.scanned_tool_id
+  def handle_event("confirm_tool_loan", %{"loan" => %{"tool_id" => tool_id}}, socket) do
     user = socket.assigns.scanned_user
     team = socket.assigns.scanned_team
+    tool = Enum.find(socket.assigns.tools, &(&1.id == tool_id and &1.available))
 
-    if tool_id && user do
-      team_label = if team, do: team.name, else: "Sem equipa"
+    cond do
+      is_nil(user) ->
+        {:noreply, put_flash(socket, :error, gettext("Lê primeiro o QR Code do aluno."))}
+
+      is_nil(tool) ->
+        {:noreply, put_flash(socket, :error, gettext("Seleciona uma ferramenta disponível."))}
+
+      true ->
+        expires_at =
+          DateTime.utc_now()
+          |> DateTime.add(10, :minute)
+          |> DateTime.truncate(:second)
+
+        staff_id = socket.assigns.current_user.id
+        team_label = if team, do: team.name, else: gettext("Sem equipa")
+
+        # credo:disable-for-next-line
+        # TODO(DB): substituir por Ecto.Multi quando o Pedro criar tools, tool_loans e saldo_olimpicos
+        updated_tools =
+          Enum.map(socket.assigns.tools, fn item ->
+            if item.id == tool.id, do: %{item | available: false}, else: item
+          end)
+
+        loan = %{
+          id: System.unique_integer([:positive]),
+          tool_id: tool.id,
+          tool_name: tool.name,
+          price: tool.price,
+          user_id: user.id,
+          user_name: user.name,
+          team_name: team_label,
+          staff_id: staff_id,
+          expires_at: expires_at
+        }
+
+        expires_at_label = Calendar.strftime(expires_at, "%H:%M:%S UTC")
+
+        {:noreply,
+         socket
+         |> assign(:tools, updated_tools)
+         |> assign(:active_loans, [loan | socket.assigns.active_loans])
+         |> reset_state()
+         |> assign(:mode, :tools)
+         |> put_flash(
+           :info,
+           gettext(
+             "Empréstimo registado: %{tool} para %{user} (-%{price} Olímpicos). Expira às %{expires_at}.",
+             tool: tool.name,
+             user: user.name,
+             price: tool.price,
+             expires_at: expires_at_label
+           )
+         )
+         |> push_event("qr_scanner_reset", %{})}
+    end
+  end
+
+  def handle_event("return_tool", %{"loan-id" => loan_id_str}, socket) do
+    with {loan_id, ""} <- Integer.parse(loan_id_str),
+         %{} = loan <- Enum.find(socket.assigns.active_loans, &(&1.id == loan_id)) do
+      # credo:disable-for-next-line
+      # TODO(DB): substituir por Ecto.Multi quando o Pedro criar tools e tool_loans
+      updated_loans = Enum.reject(socket.assigns.active_loans, &(&1.id == loan.id))
+
+      updated_tools =
+        Enum.map(socket.assigns.tools, fn item ->
+          if item.id == loan.tool_id, do: %{item | available: true}, else: item
+        end)
 
       {:noreply,
        socket
-       |> reset_state()
-       |> assign(:mode, :tools)
-       |> assign(:tool_step, :scan_tool)
+       |> assign(:active_loans, updated_loans)
+       |> assign(:tools, updated_tools)
        |> put_flash(
          :info,
-         "Validação pronta: ferramenta #{tool_id} para #{user.name} (#{team_label}). Falta ligar às tabelas tools/tool_loans."
-       )
-       |> push_event("qr_scanner_reset", %{})}
+         gettext(
+           "Ferramenta devolvida: %{tool} (%{user}).",
+           tool: loan.tool_name,
+           user: loan.user_name
+         )
+       )}
     else
-      {:noreply, put_flash(socket, :error, "Lê primeiro a ferramenta e o aluno.")}
+      _ ->
+        {:noreply, put_flash(socket, :error, gettext("Empréstimo não encontrado."))}
     end
+  end
+
+  defp available_materials(materials), do: Enum.filter(materials, &(&1.stock > 0))
+
+  defp available_tools(tools), do: Enum.filter(tools, & &1.available)
+
+  defp mock_materials do
+    # credo:disable-for-next-line
+    # TODO(DB): substituir por query à tabela materials quando o Pedro criar as migrações
+    [
+      %{id: "mat-1", name: "Kit Arduíno Uno + Cabo USB", price: 25, stock: 6},
+      %{id: "mat-2", name: "Pack de Jumpers (20 un.)", price: 5, stock: 12},
+      %{id: "mat-3", name: "Pack de Resistências (50 un.)", price: 3, stock: 8},
+      %{id: "mat-4", name: "Sensor Ultrassónico HC-SR04", price: 8, stock: 0}
+    ]
+  end
+
+  defp mock_tools do
+    # credo:disable-for-next-line
+    # TODO(DB): substituir por Ecto.Multi quando o Pedro criar tools, tool_loans e saldo_olimpicos
+    [
+      %{id: "tool-1", name: "Multímetro Digital", price: 5, available: true},
+      %{id: "tool-2", name: "Estação de Soldadura + Estanho", price: 10, available: false},
+      %{id: "tool-3", name: "Pistola de Cola Quente", price: 5, available: true},
+      %{id: "tool-4", name: "Paquímetro Digital", price: 5, available: true},
+      %{id: "tool-5", name: "Osciloscópio Portátil", price: 15, available: true}
+    ]
   end
 
   defp reset_state(socket) do
     socket
     |> assign(:mode, nil)
-    |> assign(:tool_step, nil)
     |> assign(:scanned_user, nil)
     |> assign(:scanned_team, nil)
-    |> assign(:scanned_tool_id, nil)
-    |> assign(:debit_form, to_form(%{"valor" => "", "descricao" => ""}, as: :debit))
+    |> assign(:debit_form, to_form(%{"material_id" => ""}, as: :debit))
+    |> assign(:tool_form, to_form(%{"tool_id" => ""}, as: :loan))
   end
 
   defp decode_participant(code) do
@@ -228,15 +294,13 @@ defmodule AresWeb.StaffLive.Index do
     end
   end
 
-  # Persists the debit once the `transactions` table and `teams.saldo_olimpicos`
-  # column are added to the database schema.
-  defp apply_team_debit(%Team{} = team, valor, descricao) do
-    {:ok,
-     "Validação OK para #{team.name}: -#{valor} Olímpicos (#{descricao}). Aguarda criação da tabela transactions."}
-  end
+  defp format_scan_error(:empty), do: gettext("O código não pode estar vazio.")
 
-  defp format_scan_error(:empty), do: "O código não pode estar vazio."
-  defp format_scan_error(:not_participant), do: "Esse QR Code não pertence a um participante."
-  defp format_scan_error(:not_found), do: "Participante não encontrado na base de dados."
-  defp format_scan_error(_), do: "Código QR inválido."
+  defp format_scan_error(:not_participant),
+    do: gettext("Esse QR Code não pertence a um participante.")
+
+  defp format_scan_error(:not_found),
+    do: gettext("Participante não encontrado na base de dados.")
+
+  defp format_scan_error(_), do: gettext("Código QR inválido.")
 end

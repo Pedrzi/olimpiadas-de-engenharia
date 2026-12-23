@@ -11,6 +11,7 @@ defmodule AresWeb.Router do
     plug :protect_from_forgery
     plug :put_secure_browser_headers
     plug :fetch_current_scope_for_user
+    plug AresWeb.Plugs.Locale
   end
 
   pipeline :api do
@@ -50,7 +51,10 @@ defmodule AresWeb.Router do
     # navigation skips the plugs, protected LiveViews also enforce
     # authentication in their own on_mount.
     live_session :default,
-      on_mount: [{AresWeb.UserAuth, :mount_current_scope}] do
+      on_mount: [
+        {AresWeb.Plugs.Locale, :set_locale},
+        {AresWeb.UserAuth, :mount_current_scope}
+      ] do
       live "/", LandingLive.Home, :index
 
       live "/register", UserLive.Registration, :new
@@ -60,7 +64,6 @@ defmodule AresWeb.Router do
       scope "/" do
         pipe_through :require_authenticated_user
 
-        live "/app/profile", AppLive.Profile, :index
         live "/app/profile", AppLive.Profile, :index
         live "/app", AppLive.Team, :index
         live "/app/equipa", AppLive.Team, :index
@@ -88,6 +91,7 @@ defmodule AresWeb.Router do
       end
     end
 
+    get "/locale/:locale", LocaleController, :update
     post "/log-in", UserSessionController, :create
     delete "/users/log-out", UserSessionController, :delete
 

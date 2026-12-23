@@ -21,27 +21,30 @@ defmodule AresWeb.Components.CVUploader do
               class="h-8 w-8 text-subtle transition-colors duration-200"
             />
           </div>
+          
           <div class="mt-3">
             <label
               for="file-upload"
               class="cursor-pointer font-semibold text-primary hover:text-primary/80 transition-colors"
             >
               <a onclick={"document.getElementById('#{@uploaders.cv.ref}').click()"}>
-                <span>Upload CV</span>
+                <span>{gettext("Carregar CV")}</span>
               </a>
-            </label>
-            <span class="text-sm text-muted"> or drag and drop</span>
+            </label> <span class="text-sm text-muted">{gettext("ou arrasta e larga")}</span>
           </div>
+          
           <p class="mt-1 text-xs text-subtle">
-            PDF, DOC, DOCX, TXT, MD, RTF (max 10MB)
+            {gettext("PDF, DOC, DOCX, TXT, MD, RTF (máx. 10MB)")}
           </p>
+          
           <%= if @is_optional do %>
             <p class="mt-1 text-xs text-primary">
-              * Uploading a CV is <span class="underline">optional</span>.
+              * {gettext("Carregar um CV é")} <span class="underline">{gettext("opcional")}</span>.
             </p>
           <% end %>
         </div>
       </div>
+      
       <div class="mt-3 space-y-2">
         <%= for entry <- @uploaders.cv.entries do %>
           <%= for err <- upload_errors(@uploaders.cv, entry) do %>
@@ -52,6 +55,7 @@ defmodule AresWeb.Components.CVUploader do
               </div>
             </div>
           <% end %>
+          
           <div class="animate-in fade-in slide-in-from-top-2 duration-300">
             <div class="rounded-sm border border-line bg-surface shadow-sm">
               <div class="flex items-center gap-3 p-3">
@@ -63,6 +67,7 @@ defmodule AresWeb.Components.CVUploader do
                       {String.slice(entry.client_name, 0..36) <> "..."}
                     <% end %>
                   </p>
+                  
                   <div class="mt-1.5">
                     <div class="h-1 w-full overflow-hidden rounded-full bg-line">
                       <div
@@ -71,16 +76,16 @@ defmodule AresWeb.Components.CVUploader do
                       >
                       </div>
                     </div>
-                    <p class="mt-0.5 text-xs text-subtle">
-                      {entry.progress}%
-                    </p>
+                    
+                    <p class="mt-0.5 text-xs text-subtle">{entry.progress}%</p>
                   </div>
                 </div>
+                
                 <button
                   type="button"
                   phx-click="cancel-upload"
                   phx-value-ref={entry.ref}
-                  aria-label="Remove file"
+                  aria-label={gettext("Remover ficheiro")}
                   class="shrink-0 rounded-sm p-1.5 text-subtle transition-colors hover:bg-surface-hover hover:text-error"
                 >
                   <.icon name="hero-x-mark" class="h-4 w-4" />

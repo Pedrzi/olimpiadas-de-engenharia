@@ -1,0 +1,870 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/ares_web/live/staff/index.html.heex:58
+#: lib/ares_web/live/staff/index.html.heex:171
+#, elixir-autogen, elixir-format
+msgid "1. Ler QR Code do Aluno"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:179
+#, elixir-autogen, elixir-format
+msgid "A guardar..."
+msgstr ""
+
+#: lib/ares_web/components/qr_code.ex:85
+#, elixir-autogen, elixir-format
+msgid "Abrir Câmara"
+msgstr ""
+
+#: lib/ares_web/components/core_components.ex:444
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "Ações"
+
+#: lib/ares_web/live/app/profile.html.heex:138
+#, elixir-autogen, elixir-format
+msgid "Apresenta este QR Code na banca para descontar Olímpicos ou requisitar ferramentas."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "As equipas que não concluírem o pagamento até ao prazo perderão a sua vaga."
+msgstr ""
+
+#: lib/ares_web/components/layouts.ex:34
+#: lib/ares_web/components/layouts.ex:46
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "A tentar reconectar"
+
+#: lib/ares_web/live/app/profile.html.heex:151
+#, elixir-autogen, elixir-format
+msgid "Atual: %{filename}"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:128
+#, elixir-autogen, elixir-format
+msgid "Backoffice"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.ex:81
+#, elixir-autogen, elixir-format
+msgid "CV carregado com sucesso."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.ex:47
+#, elixir-autogen, elixir-format
+msgid "CV removido."
+msgstr ""
+
+#: lib/ares_web/components/cv_uploader.ex:31
+#, elixir-autogen, elixir-format
+msgid "Carregar CV"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:146
+#, elixir-autogen, elixir-format
+msgid "Carregar o teu CV"
+msgstr ""
+
+#: lib/ares_web/components/cv_uploader.ex:42
+#, elixir-autogen, elixir-format
+msgid "Carregar um CV é"
+msgstr ""
+
+#: lib/ares_web/components/qr_code.ex:101
+#, elixir-autogen, elixir-format
+msgid "Colar ou escrever código manualmente..."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:59
+#: lib/ares_web/live/staff/index.html.heex:172
+#, elixir-autogen, elixir-format
+msgid "Colar token/JSON do QR do aluno..."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Como líder de equipa, podes avançar para o pagamento"
+msgstr ""
+
+#: lib/ares_web/live/backoffice/companies/form_component.ex:20
+#, elixir-autogen, elixir-format
+msgid "Companies sponsor the event."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Conclui o pagamento da tua equipa"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:132
+#, elixir-autogen, elixir-format
+msgid "Confirmar Desconto"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:56
+#: lib/ares_web/live/landing/home.html.heex:79
+#, elixir-autogen, elixir-format
+msgid "Cronograma"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:348
+#: lib/ares_web/live/staff/index.ex:305
+#, elixir-autogen, elixir-format
+msgid "Código QR inválido."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Código da Equipa:"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:136
+#, elixir-autogen, elixir-format
+msgid "Definições"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Descontar Olímpicos (Banca)"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Emprestar / Devolver Ferramenta"
+msgstr ""
+
+#: lib/ares_web/components/qr_code.ex:34
+#: lib/ares_web/live/staff/index.html.heex:74
+#: lib/ares_web/live/staff/index.html.heex:187
+#, elixir-autogen, elixir-format
+msgid "Equipa:"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:300
+#, elixir-autogen, elixir-format
+msgid "Esse QR Code não pertence a um participante."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.ex:91
+#, elixir-autogen, elixir-format
+msgid "Falha ao carregar o CV: %{reason}"
+msgstr ""
+
+#: lib/ares_web/live/backoffice/companies/form_component.ex:57
+#, elixir-autogen, elixir-format
+msgid "For better results, upload a white logo with a transparent background."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Gestão de banca: débito de Olímpicos e empréstimo/devolução de ferramentas."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:182
+#, elixir-autogen, elixir-format
+msgid "Guardar"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:151
+#, elixir-autogen, elixir-format
+msgid "Iniciar sessão"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:127
+#, elixir-autogen, elixir-format
+msgid "Ir para Formação de Equipas"
+msgstr ""
+
+#: lib/ares_web/components/qr_code.ex:63
+#, elixir-autogen, elixir-format
+msgid "Ler QR Code"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "Ler QR do aluno, indicar valor e material"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:85
+#: lib/ares_web/live/staff/index.html.heex:198
+#, elixir-autogen, elixir-format
+msgid "Ler outro aluno"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "Membro de"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "Membros"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "Membros da Equipa:"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.ex:84
+#, elixir-autogen, elixir-format
+msgid "Nada para carregar."
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:38
+#, elixir-autogen, elixir-format
+msgid "Navegação"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.ex:50
+#, elixir-autogen, elixir-format
+msgid "Não foi possível remover o CV."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "Nível de Experiência"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:135
+#, elixir-autogen, elixir-format
+msgid "O Meu QR Code"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.ex:73
+#, elixir-autogen, elixir-format
+msgid "O carregamento do CV ainda está em curso. Por favor aguarda."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:340
+#: lib/ares_web/live/staff/index.ex:297
+#, elixir-autogen, elixir-format
+msgid "O código não pode estar vazio."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:94
+#, elixir-autogen, elixir-format
+msgid "O participante não pertence a nenhuma equipa."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:186
+#, elixir-autogen, elixir-format
+msgid "Ocorreu um problema com o CV carregado. Por favor, remove-o e volta a carregar ou tenta outro ficheiro."
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:34
+#, elixir-autogen, elixir-format
+msgid "Olimpíadas da Engenharia"
+msgstr ""
+
+#: lib/ares_web/components/cv_uploader.ex:37
+#, elixir-autogen, elixir-format
+msgid "PDF, DOC, DOCX, TXT, MD, RTF (máx. 10MB)"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "Pago"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:87
+#: lib/ares_web/components/navbar.ex:119
+#, elixir-autogen, elixir-format
+msgid "Painel Staff"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "Painel da Organização"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "Para a tua equipa ser válida, são necessários 2 ou mais membros."
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:121
+#, elixir-autogen, elixir-format
+msgid "Para participar no evento, precisas de entrar ou criar uma equipa."
+msgstr ""
+
+#: lib/ares_web/components/qr_code.ex:92
+#, elixir-autogen, elixir-format
+msgid "Parar Câmara"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:66
+#: lib/ares_web/live/staff/index.html.heex:179
+#, elixir-autogen, elixir-format
+msgid "Participante identificado"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:74
+#, elixir-autogen, elixir-format
+msgid "Participante identificado: %{name}"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:303
+#, elixir-autogen, elixir-format
+msgid "Participante não encontrado na base de dados."
+msgstr ""
+
+#: lib/ares_web/components/qr_code.ex:70
+#, elixir-autogen, elixir-format
+msgid "Prima \"Abrir Câmara\" para iniciar a leitura."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:245
+#, elixir-autogen, elixir-format
+msgid "Recomeçar"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:160
+#, elixir-autogen, elixir-format
+msgid "Registar"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:160
+#, elixir-autogen, elixir-format
+msgid "Remover"
+msgstr ""
+
+#: lib/ares_web/components/cv_uploader.ex:88
+#, elixir-autogen, elixir-format
+msgid "Remover ficheiro"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:158
+#, elixir-autogen, elixir-format
+msgid "Remover o CV atual?"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:179
+#, elixir-autogen, elixir-format
+msgid "Selecionar idioma"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:160
+#: lib/ares_web/live/staff/index.html.heex:76
+#: lib/ares_web/live/staff/index.html.heex:189
+#, elixir-autogen, elixir-format
+msgid "Sem equipa"
+msgstr ""
+
+#: lib/ares_web/components/layouts.ex:41
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "Algo correu mal!"
+
+#: lib/ares_web/components/navbar.ex:141
+#, elixir-autogen, elixir-format
+msgid "Terminar sessão"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:104
+#, elixir-autogen, elixir-format
+msgid "Tu!"
+msgstr ""
+
+#: lib/ares_web/components/image_uploader.ex:41
+#, elixir-autogen, elixir-format
+msgid "Upload a file or drag and drop."
+msgstr ""
+
+#: lib/ares_web/components/qr_code.ex:108
+#, elixir-autogen, elixir-format
+msgid "Validar código"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:111
+#, elixir-autogen, elixir-format
+msgid "Ver perfil"
+msgstr ""
+
+#: lib/ares_web/components/layouts.ex:29
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "Não conseguimos encontrar ligação à internet"
+
+#: lib/ares_web/live/app/profile.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "apenas quando a tua equipa estiver totalmente formada"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex:26
+#, elixir-autogen, elixir-format
+msgid "aqui"
+msgstr ""
+
+#: lib/ares_web/components/core_components.ex:90
+#: lib/ares_web/components/core_components.ex:146
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "fechar"
+
+#: lib/ares_web/components/cv_uploader.ex:42
+#, elixir-autogen, elixir-format
+msgid "opcional"
+msgstr ""
+
+#: lib/ares_web/components/cv_uploader.ex:33
+#, elixir-autogen, elixir-format
+msgid "ou arrasta e larga"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "← Menu Staff"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:227
+#, elixir-autogen, elixir-format
+msgid "%{name} (%{price} Olímpicos)"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:155
+#: lib/ares_web/live/staff/index.html.heex:268
+#, elixir-autogen, elixir-format
+msgid "-%{price} Olímpicos"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:238
+#, elixir-autogen, elixir-format
+msgid "Confirmar Empréstimo"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:191
+#, elixir-autogen, elixir-format
+msgid "Empréstimo registado: %{tool} para %{user} (-%{price} Olímpicos). Expira às %{expires_at}."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:256
+#, elixir-autogen, elixir-format
+msgid "Empréstimos ativos (sessão)"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:277
+#, elixir-autogen, elixir-format
+msgid "Expirado"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:215
+#, elixir-autogen, elixir-format
+msgid "Ferramenta disponível"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:46
+#, elixir-autogen, elixir-format
+msgid "Ler QR do aluno e escolher ferramenta disponível"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:148
+#, elixir-autogen, elixir-format
+msgid "Lê primeiro o QR Code do aluno."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:204
+#, elixir-autogen, elixir-format
+msgid "Não existem ferramentas disponíveis neste momento."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:151
+#, elixir-autogen, elixir-format
+msgid "Seleciona uma ferramenta disponível."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:223
+#, elixir-autogen, elixir-format
+msgid "Seleciona uma ferramenta..."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:324
+#, elixir-autogen, elixir-format
+msgid "Avaliar os projetos da competição como júri oficial."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:219
+#: lib/ares_web/live/app/components/company_quiz_component.ex:272
+#, elixir-autogen, elixir-format
+msgid "Cancelar"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:192
+#, elixir-autogen, elixir-format
+msgid "Colar código/JSON da empresa..."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:152
+#, elixir-autogen, elixir-format
+msgid "Confirmar Visita à Empresa"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:320
+#, elixir-autogen, elixir-format
+msgid "Conhecer estudantes de engenharia e divulgar oportunidades de carreira."
+msgstr ""
+
+#: lib/ares_web/live/app/company_detail.ex:10
+#, elixir-autogen, elixir-format
+msgid "Empresa não encontrada."
+msgstr ""
+
+#: lib/ares_web/live/app/company_detail.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Empresas"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:346
+#, elixir-autogen, elixir-format
+msgid "Esse QR Code não pertence a uma empresa."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:343
+#, elixir-autogen, elixir-format
+msgid "Este QR Code pertence a outra empresa."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:191
+#, elixir-autogen, elixir-format
+msgid "Ler QR Code da Empresa"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:156
+#, elixir-autogen, elixir-format
+msgid "Lê o QR Code na banca da empresa e responde corretamente à pergunta para validar a visita."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:289
+#, elixir-autogen, elixir-format
+msgid "O teu CV foi desbloqueado para %{company} e a tua equipa ganhou +%{amount} Olímpicos!"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:297
+#, elixir-autogen, elixir-format
+msgid "O teu CV foi desbloqueado para %{company}. Como não pertences a nenhuma equipa, não foram creditados Olímpicos."
+msgstr ""
+
+#: lib/ares_web/live/app/company_detail.html.heex:36
+#, elixir-autogen, elixir-format
+msgid "Onde encontrar"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:211
+#, elixir-autogen, elixir-format
+msgid "Pergunta da Empresa"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:121
+#, elixir-autogen, elixir-format
+msgid "Resposta incorreta. Tenta novamente!"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:115
+#, elixir-autogen, elixir-format
+msgid "Seleciona uma opção antes de submeter."
+msgstr ""
+
+#: lib/ares_web/live/app/company_detail.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "Sobre a empresa"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:264
+#, elixir-autogen, elixir-format
+msgid "Submeter resposta"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:332
+#, elixir-autogen, elixir-format
+msgid "Substituir a organização das Olimpíadas da Engenharia."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:328
+#, elixir-autogen, elixir-format
+msgid "Vender componentes eletrónicos diretamente às equipas."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:284
+#, elixir-autogen, elixir-format
+msgid "Visita confirmada"
+msgstr ""
+
+#: lib/ares_web/live/app/company_detail.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Visitar website"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:117
+#, elixir-autogen, elixir-format
+msgid "%{name} — %{price} Olímpicos (stock: %{stock})"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:167
+#, elixir-autogen, elixir-format
+msgid "Ainda não tens CV carregado. Carrega o teu CV no perfil para o partilhares com as empresas."
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:175
+#, elixir-autogen, elixir-format
+msgid "Carregar CV no perfil"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:289
+#, elixir-autogen, elixir-format
+msgid "Devolver"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:229
+#, elixir-autogen, elixir-format
+msgid "Empréstimo não encontrado."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:221
+#, elixir-autogen, elixir-format
+msgid "Ferramenta devolvida: %{tool} (%{user})."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:105
+#, elixir-autogen, elixir-format
+msgid "Material em stock"
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:91
+#, elixir-autogen, elixir-format
+msgid "Não existem materiais em stock neste momento."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:98
+#, elixir-autogen, elixir-format
+msgid "Seleciona um material disponível em stock."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:113
+#, elixir-autogen, elixir-format
+msgid "Seleciona um material..."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.ex:129
+#, elixir-autogen, elixir-format
+msgid "Venda registada: %{material} para %{team} (-%{price} Olímpicos). Stock restante: %{stock}."
+msgstr ""
+
+#: lib/ares_web/live/staff/index.html.heex:142
+#, elixir-autogen, elixir-format
+msgid "Vendas registadas (sessão)"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "2 e 3 de fevereiro de 2027"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "24 horas"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:144
+#, elixir-autogen, elixir-format
+msgid "As Olimpíadas da Engenharia realizam-se no"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "As Olimpíadas da Engenharia são uma competição de"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:149
+#, elixir-autogen, elixir-format
+msgid "Complexo Desportivo da Universidade do Minho"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:214
+#: lib/ares_web/live/landing/home.html.heex:224
+#, elixir-autogen, elixir-format
+msgid "Conhece os"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:138
+#, elixir-autogen, elixir-format
+msgid "Explorar empresas"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:108
+#, elixir-autogen, elixir-format
+msgid "Fala com as empresas, ganha Olímpicos e entrega o teu CV."
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "O IEEE UMinho SB apresenta"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "O que é?"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:142
+#, elixir-autogen, elixir-format
+msgid "Onde?"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:222
+#, elixir-autogen, elixir-format
+msgid "Parceiros"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:212
+#, elixir-autogen, elixir-format
+msgid "Patrocinadores"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Ver cronograma"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:102
+#, elixir-autogen, elixir-format
+msgid "Ver cronograma completo"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "Vê o que vem aí. Inicia sessão para consultar o cronograma completo."
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:44
+#, elixir-autogen, elixir-format
+msgid "abr"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:48
+#, elixir-autogen, elixir-format
+msgid "ago"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:52
+#, elixir-autogen, elixir-format
+msgid "dez"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:42
+#, elixir-autogen, elixir-format
+msgid "fev"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:41
+#, elixir-autogen, elixir-format
+msgid "jan"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:47
+#, elixir-autogen, elixir-format
+msgid "jul"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:46
+#, elixir-autogen, elixir-format
+msgid "jun"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:45
+#, elixir-autogen, elixir-format
+msgid "mai"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:43
+#, elixir-autogen, elixir-format
+msgid "mar"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:51
+#, elixir-autogen, elixir-format
+msgid "nov"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "organizada pelo IEEE UMinho Student Branch para estudantes da Escola de Engenharia da Universidade do Minho. As equipas resolvem desafios práticos com recurso a materiais, ferramentas e o apoio de mentores, num ambiente desafiante, dinâmico e próximo da realidade."
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:50
+#, elixir-autogen, elixir-format
+msgid "out"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:225
+#, elixir-autogen, elixir-format
+msgid "parceiros"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:215
+#, elixir-autogen, elixir-format
+msgid "patrocinadores"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:215
+#: lib/ares_web/live/landing/home.html.heex:225
+#, elixir-autogen, elixir-format
+msgid "que tornaram este evento possível."
+msgstr ""
+
+#: lib/ares_web/live/landing/home.ex:49
+#, elixir-autogen, elixir-format
+msgid "set"
+msgstr ""
+
+#: lib/ares_web/live/landing/home.html.heex:42
+#, elixir-autogen, elixir-format
+msgid "24 horas de competição · Desafios reais · Dia do Emprego"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:66
+#: lib/ares_web/live/app/companies.html.heex:4
+#: lib/ares_web/live/app/schedule.ex:100
+#: lib/ares_web/live/app/schedule.html.heex:97
+#: lib/ares_web/live/landing/home.html.heex:56
+#: lib/ares_web/live/landing/home.html.heex:106
+#, elixir-autogen, elixir-format
+msgid "Dia do Emprego"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:46
+#, elixir-autogen, elixir-format
+msgid "Equipa"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:76
+#, elixir-autogen, elixir-format
+msgid "Ferramentas"
+msgstr ""
+
+#: lib/ares_web/live/app/components/company_quiz_component.ex:312
+#, elixir-autogen, elixir-format
+msgid "Qual é o principal objetivo da presença da %{company} no Dia do Emprego?"
+msgstr ""
+
+#: lib/ares_web/components/navbar.ex:88
+#, elixir-autogen, elixir-format
+msgid "Staff"
+msgstr ""
+
+#: lib/ares_web/live/app/companies.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "Ver empresa e ler QR"
+msgstr ""

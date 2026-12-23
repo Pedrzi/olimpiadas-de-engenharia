@@ -7,6 +7,10 @@
 # General application configuration
 import Config
 
+config :ares, AresWeb.Gettext,
+  default_locale: "pt",
+  locales: ~w(pt en)
+
 config :ares, Ares.Billing, ticket_price: 5
 
 config :ares, :scopes,

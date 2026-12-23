@@ -45,7 +45,15 @@ defmodule AresWeb.StaffLive.IndexTest do
       %{conn: log_in_user(conn, staff), attendee: attendee}
     end
 
-    test "debit mode scans participant QR and shows debit form", %{conn: conn, attendee: attendee} do
+    test "debit mode scans participant QR, hides out-of-stock materials, and decrements stock", %{
+      conn: conn
+    } do
+      leader = user_fixture(%{name: "Aluno Teste"})
+      team = Ares.TeamsFixtures.team_fixture(%{leader_id: leader.id})
+      attendee = leader |> Ecto.Changeset.change(team_id: team.id) |> Repo.update!()
+      staff = make_user_with_type(:staff)
+      conn = log_in_user(conn, staff)
+
       {:ok, view, _html} = live(conn, ~p"/staff")
 
       view
@@ -56,27 +64,65 @@ defmodule AresWeb.StaffLive.IndexTest do
       html = render_hook(view, "qr_scanned", %{"code" => token})
 
       assert html =~ attendee.name
+      assert html =~ "Kit Arduíno Uno + Cabo USB"
+      assert html =~ "stock: 6"
+      refute html =~ "Sensor Ultrassónico HC-SR04"
       assert html =~ "Confirmar Desconto"
+
+      html =
+        view
+        |> form("#staff-debit-form", debit: %{material_id: "mat-1"})
+        |> render_submit()
+
+      assert html =~ "Venda registada"
+      assert html =~ "Stock restante: 5"
+
+      render_hook(view, "qr_scanned", %{"code" => token})
+      select_html = view |> element("#debit_material_id") |> render()
+      assert select_html =~ "stock: 5"
     end
 
-    test "tools mode scans tool QR then participant QR", %{conn: conn, attendee: attendee} do
+    test "tools mode scans participant QR, loans an available tool, and allows returning it", %{
+      conn: conn,
+      attendee: attendee
+    } do
       {:ok, view, _html} = live(conn, ~p"/staff")
 
       view
       |> element("button[phx-value-mode='tools']")
       |> render_click()
 
-      html =
-        render_hook(view, "qr_scanned", %{
-          "code" => ~s({"type":"oe_tool","tool_id":"multimetro-1"})
-        })
-
-      assert html =~ "multimetro-1"
-
       token = QrCodes.encode_participant_token(attendee)
       html = render_hook(view, "qr_scanned", %{"code" => token})
-      assert html =~ "Confirmar Operação"
+
       assert html =~ attendee.name
+      assert html =~ "Multímetro Digital"
+      refute html =~ "Estação de Soldadura + Estanho"
+
+      html =
+        view
+        |> form("#staff-tool-loan-form", loan: %{tool_id: "tool-1"})
+        |> render_submit()
+
+      assert html =~ "Multímetro Digital"
+      assert html =~ "-5 Olímpicos"
+      assert html =~ ~s(phx-hook="ToolTimer")
+      assert html =~ "data-expires-at="
+      assert html =~ "Devolver"
+
+      html = render_hook(view, "qr_scanned", %{"code" => token})
+      select_html = view |> element("#loan_tool_id") |> render()
+      refute select_html =~ "Multímetro Digital"
+      assert html =~ attendee.name
+
+      html =
+        view
+        |> element("button[phx-click='return_tool']")
+        |> render_click()
+
+      assert html =~ "Ferramenta devolvida: Multímetro Digital"
+      select_html = view |> element("#loan_tool_id") |> render()
+      assert select_html =~ "Multímetro Digital"
     end
   end
 end

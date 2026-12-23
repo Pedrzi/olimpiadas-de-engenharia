@@ -1,0 +1,5 @@
+*.ex text eol=lf
+*.exs text eol=lf
+*.heex text eol=lf
+*.js text eol=lf
+*.css text eol=lf

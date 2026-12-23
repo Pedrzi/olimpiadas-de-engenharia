@@ -20,18 +20,20 @@
     >
       <.icon name="hero-banknotes" class="w-12 text-green-300" />
       <span class="text-sm">
-        As the team leader, you may proceed to payment <b>only once your team is fully assembled</b>. Complete the payment for your team <.link
-          patch={~p"/app/payment"}
-          class="underline font-bold"
-        >here</.link>.
-        Teams that do not complete payment by the deadline will lose their spot.
+        {gettext("Como líder de equipa, podes avançar para o pagamento")} <b>{gettext("apenas quando a tua equipa estiver totalmente formada")}</b>. {gettext(
+          "Conclui o pagamento da tua equipa"
+        )} <.link patch={~p"/app/payment"} class="underline font-bold">
+          {gettext("aqui")}
+        </.link>. {gettext(
+          "As equipas que não concluírem o pagamento até ao prazo perderão a sua vaga."
+        )}
       </span>
     </div>
   <% end %>
 
   <%= if @user.team do %>
     <div class="font-inter mb-8">
-      <h2 class="text-3xl font-jersey10">Member of</h2>
+      <h2 class="text-3xl font-jersey10">{gettext("Membro de")}</h2>
 
       <div class="mb-6 pb-6 border-b border-line">
         <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
@@ -44,22 +46,20 @@
           <div :if={@user.team.payment_status == :paid}>
             <div class="font-inter text-green-400 flex flex-row items-center gap-2 text-xl">
               <.icon name="hero-check-circle" class="w-6 h-6" />
-              <span class="font-bold">
-                {String.capitalize(to_string(@user.team.payment_status))}
-              </span>
+              <span class="font-bold">{gettext("Pago")}</span>
             </div>
           </div>
         </div>
 
         <div class="bg-surface rounded px-4 py-2 inline-block text-xl font-jersey10">
-          <span class="text-muted">Team Code: </span>
+          <span class="text-muted">{gettext("Código da Equipa:")}</span>
           <span class="text-foreground">{@user.team.code}</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <div>
-          <p class="text-sm text-muted mb-1">Experience Level</p>
+          <p class="text-sm text-muted mb-1">{gettext("Nível de Experiência")}</p>
 
           <p class="font-bold text-foreground capitalize text-lg">
             {@user.team.experience_level}
@@ -67,7 +67,7 @@
         </div>
 
         <div>
-          <p class="text-sm text-muted mb-1">Members</p>
+          <p class="text-sm text-muted mb-1">{gettext("Membros")}</p>
 
           <p class="font-bold text-foreground text-lg flex flex-row gap-4">
             {length(@user.team.members)}/5
@@ -75,15 +75,16 @@
               :if={length(@user.team.members) < 2}
               class="text-xs flex flex-row items-center gap-2"
             >
-              <.icon name="hero-exclamation-triangle" class="w-8" />
-              For your team to be valid, 2 or more members are required.
+              <.icon name="hero-exclamation-triangle" class="w-8" /> {gettext(
+                "Para a tua equipa ser válida, são necessários 2 ou mais membros."
+              )}
             </span>
           </p>
         </div>
       </div>
 
       <div>
-        <h4 class="text-2xl mb-4 font-jersey10">Team Members:</h4>
+        <h4 class="text-2xl mb-4 font-jersey10">{gettext("Membros da Equipa:")}</h4>
 
         <div class="space-y-3">
           <%= for member <- @user.team.members do %>
@@ -100,7 +101,7 @@
 
                 <%= if member.id == @user.id do %>
                   <span class="bg-primary text-background text-xl font-bold px-3 py-1 rounded font-jersey10">
-                    You!
+                    {gettext("Tu!")}
                   </span>
                 <% end %>
               </div>
@@ -117,13 +118,13 @@
       <div class="py-8">
         <.icon name="hero-users" class="w-16 h-16 mx-auto mb-4 text-subtle" />
         <p class="text-lg text-muted mb-6">
-          To participate in the event, you need to join or create a team.
+          {gettext("Para participar no evento, precisas de entrar ou criar uma equipa.")}
         </p>
 
         <.button
           variant="primary"
           navigate={~p"/app/team-formation"}
-          text="Go to Team Formation"
+          text={gettext("Ir para Formação de Equipas")}
           icon="hero-arrow-right"
         />
       </div>
@@ -131,28 +132,32 @@
   <% end %>
 
   <div class="font-inter mb-10">
-    <h2 class="text-3xl font-jersey10 mb-4">O Meu QR Code</h2>
+    <h2 class="text-3xl font-jersey10 mb-4">{gettext("O Meu QR Code")}</h2>
 
     <p class="text-sm text-muted mb-4">
-      Apresenta este QR Code na banca para descontar Olímpicos ou requisitar ferramentas.
+      {gettext(
+        "Apresenta este QR Code na banca para descontar Olímpicos ou requisitar ferramentas."
+      )}
     </p>
     <.participant_qr user={@user} />
   </div>
 
   <div class="font-inter">
-    <h2 class="text-3xl font-jersey10">Upload your CV</h2>
+    <h2 class="text-3xl font-jersey10">{gettext("Carregar o teu CV")}</h2>
 
     <%= if @user.cv do %>
       <div class="flex items-center gap-4 mt-2">
-        <p class="text-sm text-muted">Current: {@user.cv.file_name}</p>
+        <p class="text-sm text-muted">
+          {gettext("Atual: %{filename}", filename: @user.cv.file_name)}
+        </p>
 
         <button
           type="button"
           class="text-sm text-primary underline cursor-pointer"
           phx-click="remove-cv"
-          onclick="return confirm('Remove current CV?');"
+          data-confirm={gettext("Remover o CV atual?")}
         >
-          Remove
+          {gettext("Remover")}
         </button>
       </div>
     <% end %>
@@ -171,14 +176,16 @@
       />
       <.button
         variant="primary"
-        phx-disable-with="Saving..."
+        phx-disable-with={gettext("A guardar...")}
         class="w-full mt-6"
         disabled={@cv_uploading || @cv_upload_error}
-        text="Save"
+        text={gettext("Guardar")}
       />
       <%= if @cv_upload_error do %>
         <p class="text-sm text-primary mt-2">
-          There was a problem with the uploaded CV. Please remove and re-upload or try a different file.
+          {gettext(
+            "Ocorreu um problema com o CV carregado. Por favor, remove-o e volta a carregar ou tenta outro ficheiro."
+          )}
         </p>
       <% end %>
     </.form>

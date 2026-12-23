@@ -1,7 +1,7 @@
 <div id="hero" class="hero-bg relative h-svh overflow-hidden z-10 -mt-24 text-white">
   <.squiggly_effect />
   <div class="hero-grid absolute inset-0 pointer-events-none"></div>
-
+  
   <svg
     class="absolute -right-24 -bottom-24 w-[26rem] md:w-[40rem] opacity-50 pointer-events-none"
     viewBox="0 0 200 200"
@@ -9,50 +9,64 @@
     aria-hidden="true"
   >
     <circle cx="100" cy="100" r="92" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.5" />
-    <circle cx="100" cy="100" r="82" stroke="white" stroke-opacity="0.3" stroke-width="6" stroke-dasharray="1 5.6" />
-    <path d="M100 8 A92 92 0 0 1 192 100" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round" />
+    <circle
+      cx="100"
+      cy="100"
+      r="82"
+      stroke="white"
+      stroke-opacity="0.3"
+      stroke-width="6"
+      stroke-dasharray="1 5.6"
+    />
+    <path
+      d="M100 8 A92 92 0 0 1 192 100"
+      stroke="#d8b4fe"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
   </svg>
-
   <div class="relative z-10 flex flex-col items-center justify-center h-full gap-6 page-px text-center">
-    <p class="font-inter text-sm sm:text-base tracking-widest text-cyan-200">IEEE UMinho SB presents</p>
-
+    <p class="font-inter text-sm sm:text-base tracking-widest text-cyan-200">
+      {gettext("O IEEE UMinho SB apresenta")}
+    </p>
+    
     <h1 class="font-jersey10 font-bold tracking-wide leading-none text-5xl sm:text-7xl md:text-8xl">
       {gettext("Olimpíadas da Engenharia")}
     </h1>
-
+    
     <p class="neon-text font-jersey10 text-3xl sm:text-4xl md:text-5xl">
-      2<span class="text-xl sm:text-2xl">nd</span> to 3<span class="text-xl sm:text-2xl">rd</span> February 2027
+      {gettext("2 e 3 de fevereiro de 2027")}
     </p>
-
+    
     <p class="font-inter text-base sm:text-lg text-white/80">
-      24 hours of competition · Real challenges · Job fair
+      {gettext("24 horas de competição · Desafios reais · Dia do Emprego")}
     </p>
-
+    
     <div class="flex flex-wrap items-center justify-center gap-3 font-inter">
       <.link
         navigate="/app/cronograma"
         class="px-5 py-3 rounded-lg bg-white text-primary font-semibold hover:bg-white/90 transition-colors"
       >
-        See the schedule
+        {gettext("Ver cronograma")}
       </.link>
       <.link
         navigate="/app/empresas"
         class="px-5 py-3 rounded-lg border border-white/40 text-white font-semibold hover:bg-white/10 transition-colors"
       >
-        Job fair
+        {gettext("Dia do Emprego")}
       </.link>
     </div>
   </div>
 </div>
 
-<.landing_section title="What is it?">
+<.landing_section title={gettext("O que é?")}>
   <p class="text-lg md:text-xl lg:text-2xl leading-relaxed">
-    The Olimpíadas da Engenharia are a <span class="text-primary">24-hour</span> competition organised by
-    IEEE UMinho Student Branch for students of the School of Engineering of the University of Minho.
-    Teams solve practical challenges using materials, tools and the support of mentors,
-    in a challenging, dynamic and close-to-real-life environment.
+    {gettext("As Olimpíadas da Engenharia são uma competição de")}
+    <span class="text-primary">{gettext("24 horas")}</span> {gettext(
+      "organizada pelo IEEE UMinho Student Branch para estudantes da Escola de Engenharia da Universidade do Minho. As equipas resolvem desafios práticos com recurso a materiais, ferramentas e o apoio de mentores, num ambiente desafiante, dinâmico e próximo da realidade."
+    )}
   </p>
-
+  
   <:media>
     <.photo_stack images={[
       "/images/gallery/DSC07779.JPG",
@@ -62,11 +76,11 @@
   </:media>
 </.landing_section>
 
-<.landing_section :if={@upcoming_events != []} title="Schedule">
+<.landing_section :if={@upcoming_events != []} title={gettext("Cronograma")}>
   <p class="text-lg md:text-xl leading-relaxed mb-6">
-    Here is what is coming up. Log in to see the full schedule.
+    {gettext("Vê o que vem aí. Inicia sessão para consultar o cronograma completo.")}
   </p>
-
+  
   <ol class="space-y-3 mb-6">
     <li
       :for={event <- @upcoming_events}
@@ -75,24 +89,25 @@
       <span class="shrink-0 w-32 text-sm font-semibold text-primary">{event_when(event)}</span>
       <div class="min-w-0">
         <p class="font-semibold text-foreground">{event.title}</p>
+        
         <p :if={event.location} class="text-sm text-muted">{event.location}</p>
       </div>
     </li>
   </ol>
-
+  
   <.link
     navigate="/app/cronograma"
     class="inline-flex px-5 py-3 rounded-lg bg-primary text-primary-content font-inter font-semibold hover:bg-primary/90 transition-colors"
   >
-    See the full schedule
+    {gettext("Ver cronograma completo")}
   </.link>
 </.landing_section>
 
-<.landing_section :if={@preview_companies != []} title="Job fair">
+<.landing_section :if={@preview_companies != []} title={gettext("Dia do Emprego")}>
   <p class="text-lg md:text-xl leading-relaxed mb-6">
-    Talk to the companies, earn Olímpicos and hand in your CV.
+    {gettext("Fala com as empresas, ganha Olímpicos e entrega o teu CV.")}
   </p>
-
+  
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6 font-inter">
     <div
       :for={company <- @preview_companies}
@@ -109,29 +124,31 @@
           {String.first(company.name)}
         </span>
       </div>
+      
       <p class="font-semibold text-foreground text-sm">{company.name}</p>
+      
       <p :if={company.area} class="text-xs text-muted">{company.area}</p>
     </div>
   </div>
-
+  
   <.link
     navigate="/app/empresas"
     class="inline-flex px-5 py-3 rounded-lg bg-primary text-primary-content font-inter font-semibold hover:bg-primary/90 transition-colors"
   >
-    Explore the companies
+    {gettext("Explorar empresas")}
   </.link>
 </.landing_section>
 
-<.landing_section title="Where?">
+<.landing_section title={gettext("Onde?")}>
   <p class="text-lg md:text-xl lg:text-2xl leading-relaxed">
-    The Olimpíadas da Engenharia happen at the <a
+    {gettext("As Olimpíadas da Engenharia realizam-se no")} <a
       href="https://maps.google.com/?q=Complexo Desportivo da Universidade do Minho, Braga"
       target="_blank"
       rel="noopener noreferrer"
       class="text-primary underline hover:text-primary/80"
-    >Sports Complex of the University of Minho</a>.
+    >{gettext("Complexo Desportivo da Universidade do Minho")}</a>.
   </p>
-
+  
   <iframe
     src="https://www.google.com/maps?q=Complexo+Desportivo+da+Universidade+do+Minho,+Braga&output=embed"
     class="w-full h-96 mt-8 border-0"
@@ -192,19 +209,22 @@
     </div>
   </div>
 </.landing_section> --%>
-
-<.landing_section :if={@sponsors != []} title="Sponsors">
+<.landing_section :if={@sponsors != []} title={gettext("Patrocinadores")}>
   <p class="text-lg md:text-xl lg:text-2xl leading-relaxed mb-8 sm:mb-12 md:mb-16">
-    Take a look at the <span class="text-primary">sponsors</span> who made this event possible.
+    {gettext("Conhece os")}
+    <span class="text-primary">{gettext("patrocinadores")}</span> {gettext(
+      "que tornaram este evento possível."
+    )}
   </p>
-
-  <.companies id="sponsors-listing" companies={@sponsors} />
+   <.companies id="sponsors-listing" companies={@sponsors} />
 </.landing_section>
 
-<.landing_section :if={@partners != []} title="Partners">
+<.landing_section :if={@partners != []} title={gettext("Parceiros")}>
   <p class="text-lg md:text-xl lg:text-2xl leading-relaxed mb-8 sm:mb-12 md:mb-16">
-    Take a look at the <span class="text-primary">partners</span> who made this event possible.
+    {gettext("Conhece os")}
+    <span class="text-primary">{gettext("parceiros")}</span> {gettext(
+      "que tornaram este evento possível."
+    )}
   </p>
-
-  <.companies id="partners-listing" companies={@partners} />
+   <.companies id="partners-listing" companies={@partners} />
 </.landing_section>

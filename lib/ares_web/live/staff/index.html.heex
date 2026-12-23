@@ -2,10 +2,11 @@
   <div class="mt-16 mb-8 flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-5xl md:text-6xl font-jersey10 text-foreground">
-        Painel da Organização
+        {gettext("Painel da Organização")}
       </h1>
+
       <p class="text-muted text-sm sm:text-base">
-        Gestão de banca: débito de Olímpicos e empréstimo/devolução de ferramentas.
+        {gettext("Gestão de banca: débito de Olímpicos e empréstimo/devolução de ferramentas.")}
       </p>
     </div>
 
@@ -15,7 +16,7 @@
       phx-click="reset"
       class="px-4 py-2 rounded-lg bg-surface border border-line text-foreground text-sm font-semibold cursor-pointer hover:bg-surface-hover"
     >
-      ← Menu Staff
+      {gettext("← Menu Staff")}
     </button>
   </div>
 
@@ -28,10 +29,11 @@
         class="flex flex-col items-center justify-center text-center gap-3 p-8 rounded-2xl bg-primary text-background font-semibold shadow-lg cursor-pointer hover:opacity-90 transition-opacity min-h-[180px]"
       >
         <.icon name="hero-banknotes" class="w-12 h-12" />
-        <span class="text-2xl font-jersey10">Descontar Olímpicos (Banca)</span>
-        <span class="text-sm opacity-90">Ler QR do aluno, indicar valor e material</span>
+        <span class="text-2xl font-jersey10">{gettext("Descontar Olímpicos (Banca)")}</span>
+        <span class="text-sm opacity-90">
+          {gettext("Ler QR do aluno, indicar valor e material")}
+        </span>
       </button>
-
       <button
         type="button"
         phx-click="select_mode"
@@ -39,8 +41,10 @@
         class="flex flex-col items-center justify-center text-center gap-3 p-8 rounded-2xl bg-surface border-2 border-primary text-foreground font-semibold shadow-lg cursor-pointer hover:bg-surface-hover transition-colors min-h-[180px]"
       >
         <.icon name="hero-wrench-screwdriver" class="w-12 h-12 text-primary" />
-        <span class="text-2xl font-jersey10">Emprestar / Devolver Ferramenta</span>
-        <span class="text-sm text-muted">Ler QR da ferramenta e QR do aluno</span>
+        <span class="text-2xl font-jersey10">{gettext("Emprestar / Devolver Ferramenta")}</span>
+        <span class="text-sm text-muted">
+          {gettext("Ler QR do aluno e escolher ferramenta disponível")}
+        </span>
       </button>
     </div>
   <% end %>
@@ -51,71 +55,108 @@
         <.qr_scanner
           id="staff-debit-scanner"
           event="qr_scanned"
-          label="1. Ler QR Code do Aluno"
-          manual_placeholder="Colar token/JSON do QR do aluno..."
+          label={gettext("1. Ler QR Code do Aluno")}
+          manual_placeholder={gettext("Colar token/JSON do QR do aluno...")}
         />
       <% else %>
         <div class="bg-surface border border-line rounded-xl p-6 space-y-6">
           <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
             <div>
-              <p class="text-xs tracking-wider text-muted">Participante identificado</p>
+              <p class="text-xs tracking-wider text-muted">
+                {gettext("Participante identificado")}
+              </p>
+
               <h2 class="text-2xl font-jersey10 text-foreground">{@scanned_user.name}</h2>
+
               <p class="text-sm text-muted">{@scanned_user.email}</p>
+
               <p class="text-sm font-semibold text-foreground mt-2">
-                Equipa: {if @scanned_team, do: @scanned_team.name, else: "Sem equipa"}
+                {gettext("Equipa:")} {if @scanned_team,
+                  do: @scanned_team.name,
+                  else: gettext("Sem equipa")}
               </p>
             </div>
+
             <button
               type="button"
               phx-click="restart_scan"
               class="px-3 py-1.5 rounded-lg bg-surface-hover border border-line text-xs font-semibold cursor-pointer"
             >
-              Ler outro aluno
+              {gettext("Ler outro aluno")}
             </button>
           </div>
-
-          <.form
-            for={@debit_form}
-            id="staff-debit-form"
-            phx-submit="confirm_debit"
-            class="space-y-4"
-          >
-            <div>
-              <label for="debit_valor" class="block text-sm font-medium text-foreground mb-1">
-                Valor (Olímpicos)
-              </label>
-              <input
-                id="debit_valor"
-                type="number"
-                name="debit[valor]"
-                min="1"
-                required
-                placeholder="Ex.: 25"
-                class="w-full px-4 py-3 rounded-lg bg-background border border-line text-foreground"
-              />
-            </div>
-
-            <div>
-              <label for="debit_descricao" class="block text-sm font-medium text-foreground mb-1">
-                Descrição / Material
-              </label>
-              <input
-                id="debit_descricao"
-                type="text"
-                name="debit[descricao]"
-                required
-                placeholder="Ex.: 25 - Arduíno"
-                class="w-full px-4 py-3 rounded-lg bg-background border border-line text-foreground"
-              />
-            </div>
-
-            <button
-              type="submit"
-              class="w-full py-4 rounded-xl bg-primary text-background font-bold text-lg cursor-pointer hover:opacity-90"
+          <% materials = available_materials(@materials) %>
+          <%= if materials == [] do %>
+            <p class="text-sm text-muted">
+              {gettext("Não existem materiais em stock neste momento.")}
+            </p>
+          <% else %>
+            <.form
+              for={@debit_form}
+              id="staff-debit-form"
+              phx-submit="confirm_debit"
+              class="space-y-4"
             >
-              Confirmar Desconto
-            </button>
-          </.form>
+              <div>
+                <label
+                  for="debit_material_id"
+                  class="block text-sm font-medium text-foreground mb-1"
+                >
+                  {gettext("Material em stock")}
+                </label>
+                <select
+                  id="debit_material_id"
+                  name="debit[material_id]"
+                  required
+                  class="w-full px-4 py-3 rounded-lg bg-background border border-line text-foreground"
+                >
+                  <option value="">{gettext("Seleciona um material...")}</option>
+
+                  <%= for material <- materials do %>
+                    <option value={material.id}>
+                      {gettext(
+                        "%{name} — %{price} Olímpicos (stock: %{stock})",
+                        name: material.name,
+                        price: material.price,
+                        stock: material.stock
+                      )}
+                    </option>
+                  <% end %>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 rounded-xl bg-primary text-background font-bold text-lg cursor-pointer hover:opacity-90"
+              >
+                {gettext("Confirmar Desconto")}
+              </button>
+            </.form>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= if @recent_sales != [] do %>
+        <div class="bg-surface border border-line rounded-xl p-6 space-y-4">
+          <h2 class="text-2xl font-jersey10 text-foreground">
+            {gettext("Vendas registadas (sessão)")}
+          </h2>
+
+          <div class="space-y-3">
+            <%= for sale <- @recent_sales do %>
+              <div class="rounded-lg bg-background border border-line p-4 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <p class="font-bold text-foreground truncate">{sale.material_name}</p>
+
+                  <p class="text-sm text-muted">{sale.user_name} ({sale.team_name})</p>
+                </div>
+
+                <p class="text-sm text-primary font-semibold shrink-0">
+                  {gettext("-%{price} Olímpicos", price: sale.price)}
+                </p>
+              </div>
+            <% end %>
+          </div>
         </div>
       <% end %>
     </div>
@@ -123,71 +164,133 @@
 
   <%= if @mode == :tools do %>
     <div class="space-y-6">
-      <%= if @tool_step == :scan_tool do %>
-        <.qr_scanner
-          id="staff-tool-scanner"
-          event="qr_scanned"
-          label="1. Ler QR Code da Ferramenta"
-          manual_placeholder="Colar ID/JSON da ferramenta..."
-        />
-      <% end %>
-
-      <%= if @tool_step == :scan_participant do %>
-        <div class="bg-surface border border-line rounded-xl p-4 flex items-center justify-between">
-          <div>
-            <p class="text-xs text-muted">Ferramenta selecionada</p>
-            <p class="font-bold text-foreground">{@scanned_tool_id}</p>
-          </div>
-          <button
-            type="button"
-            phx-click="restart_scan"
-            class="px-3 py-1.5 rounded-lg border border-line text-xs cursor-pointer"
-          >
-            Trocar ferramenta
-          </button>
-        </div>
-
+      <%= if is_nil(@scanned_user) do %>
         <.qr_scanner
           id="staff-tool-user-scanner"
           event="qr_scanned"
-          label="2. Ler QR Code do Aluno"
-          manual_placeholder="Colar token/JSON do QR do aluno..."
+          label={gettext("1. Ler QR Code do Aluno")}
+          manual_placeholder={gettext("Colar token/JSON do QR do aluno...")}
         />
-      <% end %>
+      <% else %>
+        <div class="bg-surface border border-line rounded-xl p-6 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
+            <div>
+              <p class="text-xs tracking-wider text-muted">
+                {gettext("Participante identificado")}
+              </p>
 
-      <%= if @tool_step == :ready do %>
-        <div class="bg-surface border border-line rounded-xl p-6 space-y-5">
-          <h2 class="text-2xl font-jersey10 text-foreground">Confirmar Operação</h2>
+              <h2 class="text-2xl font-jersey10 text-foreground">{@scanned_user.name}</h2>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div class="p-4 rounded-lg bg-background border border-line">
-              <p class="text-xs text-muted">Ferramenta</p>
-              <p class="font-bold text-foreground text-base mt-1">{@scanned_tool_id}</p>
-            </div>
-            <div class="p-4 rounded-lg bg-background border border-line">
-              <p class="text-xs text-muted">Aluno / Equipa</p>
-              <p class="font-bold text-foreground text-base mt-1">{@scanned_user.name}</p>
-              <p class="text-muted">
-                {if @scanned_team, do: @scanned_team.name, else: "Sem equipa"}
+              <p class="text-sm text-muted">{@scanned_user.email}</p>
+
+              <p class="text-sm font-semibold text-foreground mt-2">
+                {gettext("Equipa:")} {if @scanned_team,
+                  do: @scanned_team.name,
+                  else: gettext("Sem equipa")}
               </p>
             </div>
-          </div>
 
-          <div class="flex flex-wrap gap-3">
-            <button
-              type="button"
-              phx-click="confirm_tool_action"
-              class="flex-1 py-4 px-6 rounded-xl bg-primary text-background font-bold cursor-pointer hover:opacity-90"
-            >
-              Registar Empréstimo / Devolução
-            </button>
             <button
               type="button"
               phx-click="restart_scan"
-              class="py-4 px-6 rounded-xl bg-surface-hover border border-line text-foreground font-semibold cursor-pointer"
+              class="px-3 py-1.5 rounded-lg bg-surface-hover border border-line text-xs font-semibold cursor-pointer"
             >
-              Recomeçar
+              {gettext("Ler outro aluno")}
             </button>
+          </div>
+          <% tools = available_tools(@tools) %>
+          <%= if tools == [] do %>
+            <p class="text-sm text-muted">
+              {gettext("Não existem ferramentas disponíveis neste momento.")}
+            </p>
+          <% else %>
+            <.form
+              for={@tool_form}
+              id="staff-tool-loan-form"
+              phx-submit="confirm_tool_loan"
+              class="space-y-4"
+            >
+              <div>
+                <label for="loan_tool_id" class="block text-sm font-medium text-foreground mb-1">
+                  {gettext("Ferramenta disponível")}
+                </label>
+                <select
+                  id="loan_tool_id"
+                  name="loan[tool_id]"
+                  required
+                  class="w-full px-4 py-3 rounded-lg bg-background border border-line text-foreground"
+                >
+                  <option value="">{gettext("Seleciona uma ferramenta...")}</option>
+
+                  <%= for tool <- tools do %>
+                    <option value={tool.id}>
+                      {gettext("%{name} (%{price} Olímpicos)", name: tool.name, price: tool.price)}
+                    </option>
+                  <% end %>
+                </select>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <button
+                  type="submit"
+                  class="flex-1 py-4 px-6 rounded-xl bg-primary text-background font-bold cursor-pointer hover:opacity-90"
+                >
+                  {gettext("Confirmar Empréstimo")}
+                </button>
+                <button
+                  type="button"
+                  phx-click="restart_scan"
+                  class="py-4 px-6 rounded-xl bg-surface-hover border border-line text-foreground font-semibold cursor-pointer"
+                >
+                  {gettext("Recomeçar")}
+                </button>
+              </div>
+            </.form>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= if @active_loans != [] do %>
+        <div class="bg-surface border border-line rounded-xl p-6 space-y-4">
+          <h2 class="text-2xl font-jersey10 text-foreground">
+            {gettext("Empréstimos ativos (sessão)")}
+          </h2>
+
+          <div class="space-y-3">
+            <%= for loan <- @active_loans do %>
+              <div class="rounded-lg bg-background border border-line p-4 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <p class="font-bold text-foreground truncate">{loan.tool_name}</p>
+
+                  <p class="text-sm text-muted">{loan.user_name} ({loan.team_name})</p>
+
+                  <p class="text-xs text-primary font-semibold mt-1">
+                    {gettext("-%{price} Olímpicos", price: loan.price)}
+                  </p>
+                </div>
+
+                <div class="text-right shrink-0 flex flex-col items-end">
+                  <span
+                    id={"staff-loan-timer-#{loan.id}"}
+                    phx-hook="ToolTimer"
+                    data-expires-at={DateTime.to_iso8601(loan.expires_at)}
+                    data-expired-label={gettext("Expirado")}
+                    data-state="ok"
+                    class="font-jersey10 text-3xl leading-none tabular-nums text-foreground data-[state=warning]:text-amber-300 data-[state=expired]:text-red-500"
+                  >
+                    10:00
+                  </span>
+                  <button
+                    type="button"
+                    phx-click="return_tool"
+                    phx-value-loan-id={loan.id}
+                    class="mt-2 px-3 py-1.5 rounded-lg bg-surface-hover border border-line text-xs font-semibold text-foreground hover:border-primary cursor-pointer"
+                  >
+                    {gettext("Devolver")}
+                  </button>
+                </div>
+              </div>
+            <% end %>
           </div>
         </div>
       <% end %>

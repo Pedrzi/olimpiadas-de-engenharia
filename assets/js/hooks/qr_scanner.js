@@ -57,8 +57,13 @@ export const QrScanner = {
     this.isProcessing = true;
 
     const eventName = this.el.dataset.event || "qr_scanned";
+    const target = this.el.dataset.target;
     await this.stopScanner();
-    this.pushEvent(eventName, { code: decodedText });
+    if (target) {
+      this.pushEventTo(target, eventName, { code: decodedText });
+    } else {
+      this.pushEvent(eventName, { code: decodedText });
+    }
   },
 
   async stopScanner() {

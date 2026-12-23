@@ -7,7 +7,7 @@ defmodule AresWeb.AppLive.CompanyDetail do
       nil ->
         {:ok,
          socket
-         |> put_flash(:error, "Empresa não encontrada.")
+         |> put_flash(:error, gettext("Empresa não encontrada."))
          |> push_navigate(to: ~p"/app/empresas")}
 
       company ->
