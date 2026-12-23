@@ -3,7 +3,23 @@ defmodule AresWeb.AppLive.Tools do
 
   @impl true
   def mount(_params, _session, socket) do
-    # Dados de teste até ligar às tabelas tools e tool_loans na Etapa #3
+    # Empréstimo de teste iniciado há 2 min (countdown de 10 min = 600 s)
+    started_at_demo =
+      DateTime.utc_now()
+      |> DateTime.add(-120, :second)
+      |> DateTime.truncate(:second)
+      |> DateTime.to_iso8601()
+
+    emprestimos_ativos = [
+      %{
+        id: 1,
+        nome: "Estação de Soldadura + Estanho",
+        started_at: started_at_demo,
+        duration_seconds: 600
+      }
+    ]
+
+    #dados de teste até ligar às tabelas reais
     ferramentas = [
       %{
         id: 1,
@@ -39,10 +55,19 @@ defmodule AresWeb.AppLive.Tools do
       }
     ]
 
+    materiais = [
+      %{id: 1, nome: "Kit Arduíno Uno + Cabo USB", preco: 25, stock: 6},
+      %{id: 2, nome: "Sensor Ultrassónico HC-SR04", preco: 8, stock: 0},
+      %{id: 3, nome: "Pack de Jumpers (20 un.)", preco: 5, stock: 12},
+      %{id: 4, nome: "Servo Motor SG90", preco: 10, stock: 0}
+    ]
+
     {:ok,
      assign(socket,
        current_path: "/app/ferramentas",
+       emprestimos_ativos: emprestimos_ativos,
        ferramentas: ferramentas,
+       materiais: materiais,
        selected_tool: nil
      )}
   end
@@ -54,8 +79,8 @@ defmodule AresWeb.AppLive.Tools do
     {:noreply, assign(socket, selected_tool: tool)}
   end
 
-  @impl true
   def handle_event("close_instructions", _params, socket) do
     {:noreply, assign(socket, selected_tool: nil)}
   end
 end
+

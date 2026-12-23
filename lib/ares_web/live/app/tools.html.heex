@@ -5,50 +5,144 @@
       Ferramentas
     </h1>
     <p class="text-sm text-muted">
-      Consulta a disponibilidade e lê as regras de segurança antes de requisitares uma ferramenta na banca.
+      Acompanha o tempo de empréstimo, consulta as instruções de segurança e vê o stock de materiais na banca.
     </p>
   </div>
 
-  <!-- Lista de Ferramentas -->
-  <div class="space-y-3">
-    <%= for tool <- @ferramentas do %>
-      <div class="bg-surface border border-line rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 class="font-semibold text-base sm:text-lg text-foreground">
-              {tool.nome}
-            </h2>
+  
+  <div class="mb-8 rounded-2xl bg-surface border border-primary/40 p-5 shadow-lg">
+    <div class="flex items-center gap-2 mb-3">
+      <.icon name="hero-clock" class="w-5 h-5 text-primary shrink-0" />
+      <h2 class="text-2xl font-jersey10 uppercase text-foreground">
+        Ferramentas atualmente com a tua equipa
+      </h2>
+    </div>
 
-            <%= if tool.estado == :disponivel do %>
-              <span class="inline-flex items-center gap-1 rounded-full bg-green-950/80 border border-green-700 px-2.5 py-0.5 text-xs font-semibold text-green-300">
-                <span class="size-1.5 rounded-full bg-green-400"></span>
-                Disponível
+    <%= if @emprestimos_ativos == [] do %>
+      <p class="text-sm text-muted">
+        A tua equipa não tem nenhuma ferramenta requisitada neste momento.
+      </p>
+    <% else %>
+      <div class="space-y-3">
+        <%= for loan <- @emprestimos_ativos do %>
+          <div class="rounded-xl bg-background border border-line p-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <p class="font-semibold text-base text-foreground truncate">
+                {loan.nome}
+              </p>
+              <p class="text-xs text-muted mt-0.5">
+                Limite de utilização: 10 minutos
+              </p>
+            </div>
+
+            <div class="text-right shrink-0">
+              <span
+                id={"tool-timer-#{loan.id}"}
+                phx-hook="ToolTimer"
+                data-started-at={loan.started_at}
+                data-duration-seconds={loan.duration_seconds}
+                data-state="ok"
+                class="font-jersey10 text-4xl sm:text-5xl leading-none tabular-nums text-foreground data-[state=warning]:text-amber-300 data-[state=expired]:text-red-400"
+              >
+                10:00
               </span>
-            <% else %>
-              <span class="inline-flex items-center gap-1 rounded-full bg-amber-950/80 border border-amber-700 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
-                <span class="size-1.5 rounded-full bg-amber-400"></span>
-                Em uso
-              </span>
-            <% end %>
+              <p class="text-[11px] uppercase tracking-wider text-muted mt-1">
+                Tempo restante
+              </p>
+            </div>
           </div>
-
-          <p class="text-xs text-muted">Categoria: {tool.categoria}</p>
-        </div>
-
-        <button
-          type="button"
-          phx-click="open_instructions"
-          phx-value-id={tool.id}
-          class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-background border border-line text-sm font-semibold text-foreground hover:bg-surface-hover cursor-pointer transition-colors shrink-0"
-        >
-          <.icon name="hero-document-text" class="w-4 h-4 text-primary" />
-          <span>Ver Instruções</span>
-        </button>
+        <% end %>
       </div>
     <% end %>
   </div>
 
-  <!-- Modal de Instruções -->
+
+  <div class="mb-10">
+    <h2 class="text-2xl font-jersey10 uppercase text-foreground mb-3">
+      Equipamentos Disponíveis
+    </h2>
+
+    <div class="space-y-3">
+      <%= for tool <- @ferramentas do %>
+        <div class="bg-surface border border-line rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-semibold text-base sm:text-lg text-foreground">
+                {tool.nome}
+              </h3>
+
+              <%= if tool.estado == :disponivel do %>
+                <span class="inline-flex items-center gap-1 rounded-full bg-green-950/80 border border-green-700 px-2.5 py-0.5 text-xs font-semibold text-green-300">
+                  <span class="size-1.5 rounded-full bg-green-400"></span>
+                  Disponível
+                </span>
+              <% else %>
+                <span class="inline-flex items-center gap-1 rounded-full bg-amber-950/80 border border-amber-700 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                  <span class="size-1.5 rounded-full bg-amber-400"></span>
+                  Em uso
+                </span>
+              <% end %>
+            </div>
+
+            <p class="text-xs text-muted">Categoria: {tool.categoria}</p>
+          </div>
+
+          <button
+            type="button"
+            phx-click="open_instructions"
+            phx-value-id={tool.id}
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-background border border-line text-sm font-semibold text-foreground hover:bg-surface-hover cursor-pointer transition-colors shrink-0"
+          >
+            <.icon name="hero-document-text" class="w-4 h-4 text-primary" />
+            <span>Ver Instruções</span>
+          </button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  
+  <div>
+    <h2 class="text-2xl font-jersey10 uppercase text-foreground mb-1">
+      Catálogo de Materiais
+    </h2>
+    <p class="text-xs text-muted mb-4">
+      Consulta os preços em Olímpicos e o stock atual na banca de materiais.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <%= for material <- @materiais do %>
+        <div class={[
+          "bg-surface border border-line rounded-xl p-4 flex flex-col justify-between gap-3",
+          if(material.stock == 0, do: "opacity-65")
+        ]}>
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-semibold text-sm sm:text-base text-foreground leading-snug">
+              {material.nome}
+            </h3>
+
+            <%= if material.stock == 0 do %>
+              <span class="inline-flex items-center gap-1 rounded-full bg-red-950/80 border border-red-700 px-2.5 py-0.5 text-xs font-semibold text-red-300 shrink-0">
+                Esgotado
+              </span>
+            <% else %>
+              <span class="inline-flex items-center gap-1 rounded-full bg-green-950/80 border border-green-700 px-2.5 py-0.5 text-xs font-semibold text-green-300 shrink-0">
+                {material.stock} em stock
+              </span>
+            <% end %>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-primary">
+            <.icon name="hero-banknotes" class="w-4 h-4 shrink-0" />
+            <span class="font-jersey10 text-2xl leading-none">{material.preco}</span>
+            <span class="text-xs font-semibold uppercase text-muted">Olímpicos</span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+ 
   <div
     :if={@selected_tool}
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
@@ -88,3 +182,4 @@
     </div>
   </div>
 </div>
+

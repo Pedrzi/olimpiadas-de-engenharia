@@ -1,5 +1,4 @@
 <div class="max-w-3xl mx-auto page-px pt-6 pb-12 font-inter">
-  <!-- Cabeçalho: Nome da Equipa e Desafio -->
   <div class="mb-6">
     <p class="text-xs uppercase tracking-wider text-muted mb-1">A Minha Equipa</p>
     <h1 class="text-4xl sm:text-5xl font-jersey10 uppercase text-foreground mb-2">
@@ -11,7 +10,6 @@
     </div>
   </div>
 
-  <!-- Cartão de Destaque: Saldo de Olímpicos -->
   <div class="mb-8 rounded-2xl bg-gradient-to-br from-primary to-darkest-pink p-6 shadow-xl text-white">
     <div class="flex items-center justify-between">
       <div>
@@ -32,7 +30,6 @@
     </p>
   </div>
 
-  <!-- QR Code Pessoal do Aluno -->
   <div class="mb-8 bg-surface border border-line rounded-2xl p-6 text-center">
     <h2 class="text-2xl font-jersey10 uppercase text-foreground mb-1">
       O Meu QR Code
@@ -43,7 +40,148 @@
     <.participant_qr user={@user} />
   </div>
 
-  <!-- Histórico de Movimentos -->
+  <div class="mb-8 bg-surface border border-line rounded-2xl p-6">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <div>
+        <h2 class="text-2xl font-jersey10 uppercase text-foreground">
+          O Meu CV (PDF)
+        </h2>
+        <p class="text-xs text-muted mt-0.5">
+          Carrega o teu CV uma única vez para partilhar automaticamente com as empresas que visitares na feira.
+        </p>
+      </div>
+      <%= if Map.get(@user, :cv) do %>
+        <span class="inline-flex items-center gap-1 rounded-full bg-green-950/80 border border-green-700 px-2.5 py-0.5 text-xs font-semibold text-green-300 shrink-0">
+          <.icon name="hero-check-circle" class="w-3.5 h-3.5" />
+          Submetido
+        </span>
+      <% end %>
+    </div>
+
+    <%= if Map.get(@user, :cv) do %>
+      <div class="mt-4 rounded-xl bg-background border border-line p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="size-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0">
+            <.icon name="hero-document-text" class="w-5 h-5" />
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-foreground truncate">
+              {@user.cv.file_name}
+            </p>
+            <p class="text-xs text-muted">Autorização RGPD ativa</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          phx-click="remove_cv"
+          onclick="return confirm('Tens a certeza que queres remover o teu CV atual?');"
+          class="text-xs font-semibold text-red-400 hover:text-red-300 underline cursor-pointer shrink-0"
+        >
+          Remover
+        </button>
+      </div>
+    <% else %>
+      <form
+        id="team_cv_form"
+        phx-change="validate_cv"
+        phx-submit="save_cv"
+        class="mt-4 space-y-4"
+      >
+        <.live_file_input upload={@uploads.cv} class="hidden" />
+
+        <div
+          :if={@uploads.cv.entries == []}
+          phx-drop-target={@uploads.cv.ref}
+          class="rounded-xl border-2 border-dashed border-line bg-background p-6 text-center hover:border-primary/60 transition-colors"
+        >
+          <.icon name="hero-cloud-arrow-up" class="w-8 h-8 text-muted mx-auto mb-2" />
+          <div>
+            <label
+              for={@uploads.cv.ref}
+              class="text-sm font-semibold text-primary hover:opacity-80 cursor-pointer underline"
+            >
+              Selecionar ficheiro PDF
+            </label>
+            <span class="text-xs text-muted"> ou arrasta para aqui</span>
+          </div>
+          <p class="text-xs text-muted mt-1">Apenas PDF (máx. 5 MB)</p>
+        </div>
+
+        <%= for entry <- @uploads.cv.entries do %>
+          <div class="rounded-xl bg-background border border-line p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <.icon name="hero-document-text" class="w-5 h-5 text-primary shrink-0" />
+                <p class="text-sm font-medium text-foreground truncate">{entry.client_name}</p>
+              </div>
+              <button
+                type="button"
+                phx-click="cancel_cv"
+                phx-value-ref={entry.ref}
+                aria-label="Cancelar ficheiro"
+                class="p-1 text-muted hover:text-foreground cursor-pointer shrink-0"
+              >
+                <.icon name="hero-x-mark" class="w-4 h-4" />
+              </button>
+            </div>
+
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-line">
+              <div
+                class="h-full rounded-full bg-primary transition-all duration-300"
+                style={"width: #{entry.progress}%"}
+              >
+              </div>
+            </div>
+            <p class="text-xs text-muted">{entry.progress}% carregado</p>
+
+            <%= for err <- upload_errors(@uploads.cv, entry) do %>
+              <p class="text-xs text-red-400 flex items-center gap-1.5">
+                <.icon name="hero-exclamation-circle" class="w-4 h-4 shrink-0" />
+                {upload_error_to_string(err)}
+              </p>
+            <% end %>
+          </div>
+        <% end %>
+
+        <%= if @cv_upload_error do %>
+          <%= for err <- @cv_upload_error do %>
+            <p class="text-xs text-red-400 flex items-center gap-1.5">
+              <.icon name="hero-exclamation-circle" class="w-4 h-4 shrink-0" />
+              {upload_error_to_string(err)}
+            </p>
+          <% end %>
+        <% end %>
+
+        <label class="flex items-start gap-3 rounded-xl bg-background border border-line p-3.5 cursor-pointer">
+          <input
+            type="checkbox"
+            name="rgpd_accepted"
+            value="true"
+            checked={@rgpd_accepted}
+            class="mt-0.5 size-4 rounded border-line accent-primary shrink-0 cursor-pointer"
+          />
+          <span class="text-xs text-foreground leading-relaxed">
+            Autorizo, nos termos do RGPD, o armazenamento do meu CV em PDF e a sua partilha global com as empresas presentes na Feira de Emprego que eu visitar.
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          disabled={
+            @uploads.cv.entries == [] ||
+              @cv_uploading ||
+              !@rgpd_accepted ||
+              Enum.any?(@uploads.cv.entries, fn e -> upload_errors(@uploads.cv, e) != [] end)
+          }
+          class="w-full py-2.5 rounded-lg bg-primary text-background font-semibold text-sm cursor-pointer hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Guardar CV
+        </button>
+      </form>
+    <% end %>
+  </div>
+
+
   <div>
     <h2 class="text-2xl font-jersey10 uppercase text-foreground mb-4">
       Histórico de Movimentos
