@@ -67,7 +67,9 @@ defmodule Ares.MaterialsTest do
       staff = staff_scope_fixture()
 
       assert {:error, :not_found} = Materials.sell_material(staff, "nope", user, team)
-      assert {:error, :not_found} = Materials.sell_material(staff, Ecto.UUID.generate(), user, team)
+
+      assert {:error, :not_found} =
+               Materials.sell_material(staff, Ecto.UUID.generate(), user, team)
 
       assert {:error, :forbidden} =
                Materials.sell_material(Scope.for_user(user), material.id, user, team)

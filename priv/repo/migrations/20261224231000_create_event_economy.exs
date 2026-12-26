@@ -119,7 +119,9 @@ defmodule Ares.Repo.Migrations.CreateEventEconomy do
     create table(:cv_shares, primary_key: false) do
       add :id, :binary_id, primary_key: true
       add :user_id, references(:users, type: :binary_id, on_delete: :delete_all), null: false
-      add :company_id, references(:companies, type: :binary_id, on_delete: :delete_all), null: false
+
+      add :company_id, references(:companies, type: :binary_id, on_delete: :delete_all),
+        null: false
 
       timestamps(type: :utc_datetime, updated_at: false)
     end

@@ -63,8 +63,7 @@ defmodule Ares.Materials do
         |> Repo.transaction()
         |> case do
           {:ok, changes} ->
-            {:ok,
-             %{material: Repo.get!(Material, material.id), transaction: changes[:sale]}}
+            {:ok, %{material: Repo.get!(Material, material.id), transaction: changes[:sale]}}
 
           {:error, _step, reason, _changes} ->
             {:error, reason}

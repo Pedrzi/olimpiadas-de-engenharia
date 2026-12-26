@@ -41,7 +41,7 @@ defmodule Ares.Tools.Loan do
     |> cast(attrs, [:tool_id, :team_id, :user_id, :expires_at])
     |> validate_required([:tool_id, :team_id, :user_id, :expires_at])
     |> put_change(:status, :requested)
-    |> constraints()
+    |> loan_constraints()
   end
 
   @doc """
@@ -53,10 +53,10 @@ defmodule Ares.Tools.Loan do
     |> cast(attrs, [:tool_id, :team_id, :user_id, :staff_id, :price, :start_time, :expires_at])
     |> validate_required([:tool_id, :user_id, :staff_id, :start_time, :expires_at])
     |> put_change(:status, :active)
-    |> constraints()
+    |> loan_constraints()
   end
 
-  defp constraints(changeset) do
+  defp loan_constraints(changeset) do
     changeset
     |> foreign_key_constraint(:tool_id)
     |> foreign_key_constraint(:team_id)

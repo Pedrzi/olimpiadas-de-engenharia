@@ -141,7 +141,9 @@ defmodule Ares.Tools do
     if User.staff?(staff) do
       with {:ok, id} <- cast_id(loan_id),
            %Loan{} = loan <-
-             Repo.one(from l in Loan, where: l.id == ^id and l.status == :requested, preload: :tool) do
+             Repo.one(
+               from l in Loan, where: l.id == ^id and l.status == :requested, preload: :tool
+             ) do
         activate(loan, staff)
       else
         _ -> {:error, :not_pending}
