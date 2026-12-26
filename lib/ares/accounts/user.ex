@@ -11,6 +11,7 @@ defmodule Ares.Accounts.User do
 
   schema "users" do
     field :name, :string
+    field :display_name, :string
     field :email, :string
     field :phone, :string
     field :age, :integer
@@ -22,6 +23,7 @@ defmodule Ares.Accounts.User do
     field :hashed_password, :string, redact: true
     field :confirmed_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
+    field :consent_rgpd, :boolean, default: false
 
     field :cv, Ares.Uploaders.CV.Type
     belongs_to :team, Ares.Teams.Team, type: :binary_id
@@ -39,6 +41,7 @@ defmodule Ares.Accounts.User do
     user
     |> cast(attrs, [
       :name,
+      :display_name,
       :email,
       :phone,
       :age,
@@ -46,6 +49,7 @@ defmodule Ares.Accounts.User do
       :university,
       :notes,
       :type,
+      :consent_rgpd,
       :cv
     ])
     |> validate_required([:name, :email])
@@ -58,7 +62,18 @@ defmodule Ares.Accounts.User do
   """
   def registration_changeset(user, attrs, opts \\ []) do
     user
-    |> cast(attrs, [:name, :email, :phone, :age, :course, :university, :notes, :cv])
+    |> cast(attrs, [
+      :name,
+      :display_name,
+      :email,
+      :phone,
+      :age,
+      :course,
+      :university,
+      :notes,
+      :consent_rgpd,
+      :cv
+    ])
     |> validate_required([:name, :email, :phone, :age, :course, :university])
     |> validate_length(:name, max: 100)
     |> validate_phone()

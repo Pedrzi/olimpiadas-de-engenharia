@@ -12,7 +12,11 @@ defmodule AresWeb.Components.Footer do
     <footer class="flex flex-col gap-6 bg-background page-px py-8">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
         <div class="flex items-center gap-4">
-          <img src="/images/brand/ieee-logo.png" alt="IEEE UMinho Student Branch" class="h-12 w-auto object-contain" />
+          <img
+            src="/images/brand/ieee-logo.png"
+            alt="IEEE UMinho Student Branch"
+            class="h-12 w-auto object-contain"
+          />
           <span class="font-jersey10 leading-none text-2xl">IEEE UMinho SB</span>
         </div>
         <div class="flex items-center gap-4">

@@ -10,6 +10,8 @@ defmodule Ares.Repo.Seeds do
     [
       "users.exs",
       "companies.exs",
+      "tools.exs",
+      "materials.exs",
       "schedule.exs"
     ]
     |> Enum.each(fn file ->

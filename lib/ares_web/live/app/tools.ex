@@ -19,7 +19,7 @@ defmodule AresWeb.AppLive.Tools do
       }
     ]
 
-    #dados de teste até ligar às tabelas reais
+    # dados de teste até ligar às tabelas reais
     ferramentas = [
       %{
         id: 1,
@@ -83,4 +83,3 @@ defmodule AresWeb.AppLive.Tools do
     {:noreply, assign(socket, selected_tool: nil)}
   end
 end
-

@@ -4,9 +4,11 @@ defmodule Ares.Companies do
   """
 
   import Ecto.Query, warn: false
+  alias Ares.Accounts.User
+  alias Ares.Companies.{Company, CvShare}
+  alias Ares.Economy
   alias Ares.Repo
-
-  alias Ares.Companies.Company
+  alias Ecto.Multi
 
   @doc """
   Returns the list of companies.
@@ -146,5 +148,55 @@ defmodule Ares.Companies do
   """
   def change_company(%Company{} = company, attrs \\ %{}) do
     Company.changeset(company, attrs)
+  end
+
+  @doc """
+  Records that a participant visited a company (and so shares their CV with it), and credits
+  the company's reward to the participant's team, if they have one.
+
+  Visiting twice is harmless: the second time nothing is recorded or credited.
+
+  Returns `{:ok, %{already_visited: boolean, awarded_olimpicos: integer}}`.
+  """
+  def register_visit(%User{} = user, %Company{} = company) do
+    reward = if user.team_id, do: company.reward_olimpicos, else: 0
+
+    Multi.new()
+    |> Multi.insert(
+      :cv_share,
+      CvShare.changeset(%CvShare{}, %{user_id: user.id, company_id: company.id})
+    )
+    |> maybe_reward(user, company, reward)
+    |> Repo.transaction()
+    |> case do
+      {:ok, _changes} ->
+        {:ok, %{already_visited: false, awarded_olimpicos: reward}}
+
+      {:error, :cv_share, %Ecto.Changeset{} = changeset, _changes} ->
+        if Keyword.has_key?(changeset.errors, :user_id) do
+          {:ok, %{already_visited: true, awarded_olimpicos: 0}}
+        else
+          {:error, changeset}
+        end
+
+      {:error, _step, reason, _changes} ->
+        {:error, reason}
+    end
+  end
+
+  defp maybe_reward(multi, _user, _company, 0), do: multi
+
+  defp maybe_reward(multi, user, company, reward) do
+    Economy.transaction_multi(multi, :reward, user.team_id, reward, %{
+      description: "Visita: #{company.name}",
+      user_id: user.id
+    })
+  end
+
+  @doc """
+  Returns the ids of the users who shared their CV with a company.
+  """
+  def list_cv_share_user_ids(%Company{id: company_id}) do
+    Repo.all(from s in CvShare, where: s.company_id == ^company_id, select: s.user_id)
   end
 end

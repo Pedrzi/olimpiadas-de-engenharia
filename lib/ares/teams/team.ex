@@ -15,6 +15,8 @@ defmodule Ares.Teams.Team do
     field :experience_level, :string
     field :public, :boolean, default: false
     field :payment_status, Ecto.Enum, values: [:none, :started, :paid], default: :none
+    # Balance of Olímpicos. Changed only through `Ares.Economy`, so it is never cast.
+    field :saldo_olimpicos, :integer, default: 0
 
     has_many :members, Ares.Accounts.User, foreign_key: :team_id
     belongs_to :leader, Ares.Accounts.User, foreign_key: :leader_id, type: :binary_id

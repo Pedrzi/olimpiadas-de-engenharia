@@ -110,11 +110,11 @@ defmodule AresWeb.AppLive.Team do
 
     cond do
       !rgpd_accepted ->
-        {:noreply,
-         put_flash(socket, :error, "Aceita a autorização RGPD antes de guardar o CV.")}
+        {:noreply, put_flash(socket, :error, "Aceita a autorização RGPD antes de guardar o CV.")}
 
       socket.assigns.cv_uploading ->
-        {:noreply, put_flash(socket, :error, "O ficheiro ainda está a carregar. Aguarda um momento.")}
+        {:noreply,
+         put_flash(socket, :error, "O ficheiro ainda está a carregar. Aguarda um momento.")}
 
       socket.assigns.uploads.cv.entries == [] ->
         {:noreply, put_flash(socket, :error, "Seleciona primeiro um ficheiro PDF.")}

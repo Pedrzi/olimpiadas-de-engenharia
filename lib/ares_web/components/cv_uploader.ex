@@ -21,7 +21,7 @@ defmodule AresWeb.Components.CVUploader do
               class="h-8 w-8 text-subtle transition-colors duration-200"
             />
           </div>
-          
+
           <div class="mt-3">
             <label
               for="file-upload"
@@ -30,13 +30,14 @@ defmodule AresWeb.Components.CVUploader do
               <a onclick={"document.getElementById('#{@uploaders.cv.ref}').click()"}>
                 <span>{gettext("Carregar CV")}</span>
               </a>
-            </label> <span class="text-sm text-muted">{gettext("ou arrasta e larga")}</span>
+            </label>
+             <span class="text-sm text-muted">{gettext("ou arrasta e larga")}</span>
           </div>
-          
+
           <p class="mt-1 text-xs text-subtle">
             {gettext("PDF, DOC, DOCX, TXT, MD, RTF (máx. 10MB)")}
           </p>
-          
+
           <%= if @is_optional do %>
             <p class="mt-1 text-xs text-primary">
               * {gettext("Carregar um CV é")} <span class="underline">{gettext("opcional")}</span>.
@@ -44,7 +45,7 @@ defmodule AresWeb.Components.CVUploader do
           <% end %>
         </div>
       </div>
-      
+
       <div class="mt-3 space-y-2">
         <%= for entry <- @uploaders.cv.entries do %>
           <%= for err <- upload_errors(@uploaders.cv, entry) do %>
@@ -55,7 +56,7 @@ defmodule AresWeb.Components.CVUploader do
               </div>
             </div>
           <% end %>
-          
+
           <div class="animate-in fade-in slide-in-from-top-2 duration-300">
             <div class="rounded-sm border border-line bg-surface shadow-sm">
               <div class="flex items-center gap-3 p-3">
@@ -67,7 +68,7 @@ defmodule AresWeb.Components.CVUploader do
                       {String.slice(entry.client_name, 0..36) <> "..."}
                     <% end %>
                   </p>
-                  
+
                   <div class="mt-1.5">
                     <div class="h-1 w-full overflow-hidden rounded-full bg-line">
                       <div
@@ -76,11 +77,11 @@ defmodule AresWeb.Components.CVUploader do
                       >
                       </div>
                     </div>
-                    
+
                     <p class="mt-0.5 text-xs text-subtle">{entry.progress}%</p>
                   </div>
                 </div>
-                
+
                 <button
                   type="button"
                   phx-click="cancel-upload"

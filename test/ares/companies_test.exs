@@ -62,4 +62,34 @@ defmodule Ares.CompaniesTest do
       assert %Ecto.Changeset{} = Companies.change_company(company)
     end
   end
+
+  describe "register_visit/2" do
+    import Ares.CompaniesFixtures
+
+    test "records the CV share once and credits the team's reward once" do
+      company = company_fixture()
+      {user, team} = Ares.ToolsFixtures.team_member_fixture()
+
+      assert {:ok, %{already_visited: false, awarded_olimpicos: 15}} =
+               Companies.register_visit(user, company)
+
+      assert Repo.get!(Ares.Teams.Team, team.id).saldo_olimpicos == 15
+      assert Companies.list_cv_share_user_ids(company) == [user.id]
+
+      assert {:ok, %{already_visited: true, awarded_olimpicos: 0}} =
+               Companies.register_visit(user, company)
+
+      assert Repo.get!(Ares.Teams.Team, team.id).saldo_olimpicos == 15
+    end
+
+    test "a participant without a team shares the CV but earns nothing" do
+      company = company_fixture()
+      user = Ares.AccountsFixtures.user_fixture()
+
+      assert {:ok, %{already_visited: false, awarded_olimpicos: 0}} =
+               Companies.register_visit(user, company)
+
+      assert Companies.list_cv_share_user_ids(company) == [user.id]
+    end
+  end
 end

@@ -57,6 +57,22 @@ defmodule AresWeb.CompanyQuizComponent do
   @doc """
   Registers a confirmed company visit for the user and awards Olímpicos when applicable.
   """
+  def register_company_visit(%Ares.Accounts.User{} = user, %Ares.Companies.Company{} = company) do
+    case Ares.Companies.register_visit(user, company) do
+      {:ok, %{awarded_olimpicos: awarded}} ->
+        {:ok,
+         %{
+           company_id: company.id,
+           user_id: user.id,
+           has_team: not is_nil(user.team_id),
+           awarded_olimpicos: awarded
+         }}
+
+      {:error, _reason} = error ->
+        error
+    end
+  end
+
   def register_company_visit(user, company) do
     reward = Map.get(company, :reward_olimpicos) || @default_reward_olimpicos
     has_team = not is_nil(user) and not is_nil(Map.get(user, :team_id))
@@ -121,14 +137,22 @@ defmodule AresWeb.CompanyQuizComponent do
          |> assign(:error_message, gettext("Resposta incorreta. Tenta novamente!"))}
 
       true ->
-        {:ok, result} =
-          register_company_visit(socket.assigns.current_user, socket.assigns.company)
+        case register_company_visit(socket.assigns.current_user, socket.assigns.company) do
+          {:ok, result} ->
+            {:noreply,
+             socket
+             |> assign(:step, :confirmed)
+             |> assign(:confirmation_result, result)
+             |> assign(:error_message, nil)}
 
-        {:noreply,
-         socket
-         |> assign(:step, :confirmed)
-         |> assign(:confirmation_result, result)
-         |> assign(:error_message, nil)}
+          {:error, _reason} ->
+            {:noreply,
+             assign(
+               socket,
+               :error_message,
+               gettext("Não foi possível registar a visita. Tenta novamente.")
+             )}
+        end
     end
   end
 
@@ -151,14 +175,14 @@ defmodule AresWeb.CompanyQuizComponent do
         <h2 class="text-2xl font-jersey10 text-foreground">
           {gettext("Confirmar Visita à Empresa")}
         </h2>
-        
+
         <p class="text-sm text-muted mt-1">
           {gettext(
             "Lê o QR Code na banca da empresa e responde corretamente à pergunta para validar a visita."
           )}
         </p>
       </div>
-      
+
       <div
         :if={missing_cv?(@current_user)}
         class="rounded-lg border border-amber-700 bg-amber-950/50 p-3.5 text-sm text-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
@@ -175,7 +199,7 @@ defmodule AresWeb.CompanyQuizComponent do
           {gettext("Carregar CV no perfil")}
         </.link>
       </div>
-      
+
       <%= if @step == :scan do %>
         <div
           :if={@error_message}
@@ -183,7 +207,7 @@ defmodule AresWeb.CompanyQuizComponent do
         >
           {@error_message}
         </div>
-        
+
         <.qr_scanner
           id={"#{@id}-scanner"}
           event="qr_scanned"
@@ -192,7 +216,7 @@ defmodule AresWeb.CompanyQuizComponent do
           manual_placeholder={gettext("Colar código/JSON da empresa...")}
         />
       <% end %>
-      
+
       <%= if @step == :quiz do %>
         <div
           role="dialog"
@@ -206,12 +230,12 @@ defmodule AresWeb.CompanyQuizComponent do
                 <p class="text-xs font-semibold uppercase tracking-wider text-primary">
                   {@company.name}
                 </p>
-                
+
                 <h3 id={"#{@id}-quiz-title"} class="text-2xl font-jersey10 text-foreground mt-0.5">
                   {gettext("Pergunta da Empresa")}
                 </h3>
               </div>
-              
+
               <button
                 type="button"
                 phx-click="close_quiz"
@@ -222,16 +246,16 @@ defmodule AresWeb.CompanyQuizComponent do
                 <.icon name="hero-x-mark" class="w-6 h-6" />
               </button>
             </div>
-            
+
             <p class="text-base text-foreground font-medium">{@quiz.question}</p>
-            
+
             <div
               :if={@error_message}
               class="rounded-lg border border-red-700 bg-red-950/50 p-3 text-sm text-red-300"
             >
               {@error_message}
             </div>
-            
+
             <form
               id={"#{@id}-quiz-form"}
               phx-submit="submit_answer"
@@ -255,7 +279,7 @@ defmodule AresWeb.CompanyQuizComponent do
                   /> <span class="text-sm text-foreground">{opt.label}</span>
                 </label>
               <% end %>
-              
+
               <div class="flex flex-wrap gap-3 pt-2">
                 <button
                   type="submit"
@@ -276,14 +300,14 @@ defmodule AresWeb.CompanyQuizComponent do
           </div>
         </div>
       <% end %>
-      
+
       <%= if @step == :confirmed do %>
         <div class="rounded-xl border border-green-700 bg-green-950/50 p-5 space-y-2">
           <div class="flex items-center gap-2 text-green-300 font-bold text-lg">
             <.icon name="hero-check-circle" class="w-6 h-6 shrink-0" />
             <span>{gettext("Visita confirmada")}</span>
           </div>
-          
+
           <%= if @confirmation_result.has_team do %>
             <p class="text-sm text-green-100">
               {gettext(

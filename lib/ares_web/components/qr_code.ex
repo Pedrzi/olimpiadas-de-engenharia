@@ -26,10 +26,10 @@ defmodule AresWeb.Components.QrCode do
       <div class="bg-white p-4 rounded-xl inline-block shadow-md border border-line">
         {Phoenix.HTML.raw(@svg)}
       </div>
-      
+
       <div class="text-center font-inter">
         <p class="font-semibold text-foreground">{@user.name}</p>
-        
+
         <p :if={Map.get(@user, :team)} class="text-sm text-muted">
           {gettext("Equipa:")} {@user.team.name}
         </p>
@@ -62,20 +62,20 @@ defmodule AresWeb.Components.QrCode do
         <div class="flex items-center justify-between gap-2">
           <p class="font-jersey10 text-2xl text-foreground">{@label || gettext("Ler QR Code")}</p>
         </div>
-        
+
         <div
           data-qr-reader
           class="w-full max-w-sm mx-auto overflow-hidden rounded-lg bg-black/80 min-h-[260px] flex items-center justify-center text-sm text-muted"
         >
           {gettext("Prima \"Abrir Câmara\" para iniciar a leitura.")}
         </div>
-        
+
         <p
           data-qr-error
           class="hidden text-sm text-red-400 bg-red-950/50 border border-red-700 rounded-lg p-3"
         >
         </p>
-        
+
         <div class="flex flex-wrap gap-3 justify-center">
           <button
             type="button"
@@ -93,7 +93,7 @@ defmodule AresWeb.Components.QrCode do
           </button>
         </div>
       </div>
-      
+
       <form phx-submit={@event} phx-target={@target} class="flex flex-col sm:flex-row gap-2">
         <input
           type="text"

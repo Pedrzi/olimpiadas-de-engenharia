@@ -66,4 +66,3 @@ defmodule AresWeb.Components.BottomNav do
     """
   end
 end
-

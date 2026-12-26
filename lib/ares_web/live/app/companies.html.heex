@@ -3,16 +3,16 @@
     <h1 class="text-4xl sm:text-5xl font-jersey10 text-foreground mb-2">
       {gettext("Dia do Emprego")}
     </h1>
-    
+
     <p class="text-sm text-muted">Conhece empresas, descobre oportunidades e participa.</p>
   </div>
-  
+
   <div class="bg-surface border border-line rounded-2xl p-4 mb-4">
     <div class="flex items-center justify-between mb-3">
       <h2 class="font-semibold text-foreground">O teu progresso</h2>
-       <span class="text-sm font-semibold text-foreground">{@visited}/{@total}</span>
+      <span class="text-sm font-semibold text-foreground">{@visited}/{@total}</span>
     </div>
-    
+
     <div class="h-2 rounded-full bg-primary/10 overflow-hidden mb-3">
       <div
         class="h-full rounded-full bg-primary transition-all"
@@ -20,17 +20,17 @@
       >
       </div>
     </div>
-    
+
     <p class="text-sm text-muted">{@visited} empresas visitadas</p>
   </div>
-  
+
   <div
     :if={@companies == []}
     class="bg-surface border border-line rounded-xl p-6 text-center text-sm text-muted"
   >
     Ainda não há empresas registadas.
   </div>
-  
+
   <div class="space-y-4">
     <div
       :for={company <- @companies}
@@ -48,10 +48,10 @@
             {String.first(company.name)}
           </span>
         </div>
-        
+
         <div class="min-w-0">
           <h2 class="font-semibold text-foreground truncate">{company.name}</h2>
-          
+
           <span
             :if={company.area}
             class="inline-block mt-1 rounded-full bg-sky-100 text-sky-700 px-2.5 py-0.5 text-xs font-semibold"
@@ -60,11 +60,11 @@
           </span>
         </div>
       </div>
-      
+
       <p :if={company.description} class="text-sm text-muted line-clamp-2">
         {company.description}
       </p>
-      
+
       <p
         :if={company.fair_time || company.location}
         class="flex items-center gap-4 text-xs text-muted"
@@ -76,7 +76,7 @@
           <.icon name="hero-map-pin" class="w-3.5 h-3.5" /> {company.location}
         </span>
       </p>
-      
+
       <.link
         navigate={~p"/app/empresas/#{company.id}"}
         class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary/10 text-primary text-sm font-semibold hover:bg-primary/15 transition-colors"
