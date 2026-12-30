@@ -938,3 +938,13 @@ msgstr "Profile"
 #, elixir-autogen, elixir-format
 msgid "Tens conta de visitante. Se fazes parte de uma equipa, fala com a organização."
 msgstr "You have a visitor account. If you are part of a team, talk to the organisers."
+
+#: lib/ares_web/live/app/schedule.ex
+#, elixir-autogen, elixir-format
+msgid "Tudo"
+msgstr "All"
+
+#: lib/ares_web/live/app/schedule.ex
+#, elixir-autogen, elixir-format
+msgid "Olimpíadas"
+msgstr "Olympics"

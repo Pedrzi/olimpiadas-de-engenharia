@@ -8,6 +8,8 @@ defmodule AresWeb.AppLive.Schedule do
   @weekdays ~w(Seg Ter Qua Qui Sex Sáb Dom)
   @months ~w(jan fev mar abr mai jun jul ago set out nov dez)
 
+  @filters ~w(all oe fair)
+
   @impl true
   def mount(_params, _session, socket) do
     events = Schedule.list_events()
@@ -26,6 +28,7 @@ defmodule AresWeb.AppLive.Schedule do
      |> assign(:events, events)
      |> assign(:days, days)
      |> assign(:selected_day, selected_day)
+     |> assign(:filter, "all")
      |> assign(:highlight, highlight(events, DateTime.utc_now()))
      |> assign_day_events()}
   end
@@ -40,14 +43,44 @@ defmodule AresWeb.AppLive.Schedule do
     end
   end
 
+  def handle_event("select_filter", %{"filter" => filter}, socket) when filter in @filters do
+    {:noreply,
+     socket |> assign(:filter, filter) |> move_to_day_with_events() |> assign_day_events()}
+  end
+
+  def handle_event("select_filter", _params, socket), do: {:noreply, socket}
+
   defp assign_day_events(socket) do
     day_events =
       Enum.filter(
-        socket.assigns.events,
+        filtered_events(socket),
         &(DateTime.to_date(&1.starts_at) == socket.assigns.selected_day)
       )
 
     assign(socket, :day_events, day_events)
+  end
+
+  # Keeps the chosen day, unless it has nothing to show with the current filter.
+  defp move_to_day_with_events(socket) do
+    days = socket |> filtered_events() |> Enum.map(&DateTime.to_date(&1.starts_at))
+
+    if days == [] or socket.assigns.selected_day in days do
+      socket
+    else
+      assign(socket, :selected_day, hd(days))
+    end
+  end
+
+  defp filtered_events(%{assigns: %{events: events, filter: filter}}) do
+    Enum.filter(events, &matches_filter?(&1, filter))
+  end
+
+  defp matches_filter?(_event, "all"), do: true
+  defp matches_filter?(event, "fair"), do: event.category == :fair
+  defp matches_filter?(event, "oe"), do: event.category != :fair
+
+  defp filters do
+    [{"all", gettext("Tudo")}, {"oe", gettext("Olimpíadas")}, {"fair", gettext("Dia do Emprego")}]
   end
 
   # The activity happening right now, or else the next one to come.
