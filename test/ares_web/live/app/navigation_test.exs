@@ -44,6 +44,24 @@ defmodule AresWeb.AppLive.NavigationTest do
     assert has_element?(view, "#bottom-nav a", "Ferramentas")
   end
 
+  test "the profile of a participant shows the team and no payment or join code", %{conn: conn} do
+    team = team_fixture(%{name: "Equipa Teste", code: "ABC123", payment_status: :none})
+    conn = log_in_user(conn, user_with(team_id: team.id))
+
+    {:ok, _view, html} = live(conn, ~p"/app/profile")
+    assert html =~ "Equipa Teste"
+    refute html =~ "ABC123"
+    refute html =~ "pagamento"
+  end
+
+  test "team creation and payment pages no longer exist", %{conn: conn} do
+    conn = log_in_user(conn, user_fixture())
+
+    for path <- ["/app/team-formation", "/app/payment"] do
+      assert conn |> get(path) |> response(404)
+    end
+  end
+
   test "the bottom menu is hidden when logged out", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/log-in")
     refute has_element?(view, "#bottom-nav")

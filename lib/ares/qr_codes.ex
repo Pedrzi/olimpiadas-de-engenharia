@@ -16,6 +16,9 @@ defmodule Ares.QrCodes do
 
   @doc """
   Decodes a scanned or manually entered QR code payload into a tagged tuple.
+
+  Participants are only recognised by the token signed in `encode_participant_token/1`, so nobody
+  can make up a QR code in someone else's name.
   """
   def decode_qr(raw_code) when is_binary(raw_code) do
     trimmed = String.trim(raw_code)
@@ -54,9 +57,6 @@ defmodule Ares.QrCodes do
 
   defp decode_json_payload(trimmed) do
     case Jason.decode(trimmed) do
-      {:ok, %{"type" => "oe_user", "user_id" => user_id} = data} ->
-        {:ok, {:participant, %{user_id: user_id, team_id: Map.get(data, "team_id")}}}
-
       {:ok, %{"type" => "oe_company", "qr_secret" => secret}} ->
         {:ok, {:company, %{qr_secret: secret}}}
 
