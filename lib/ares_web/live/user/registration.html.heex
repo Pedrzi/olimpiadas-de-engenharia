@@ -1,25 +1,13 @@
 <div class="py-20 px-4 sm:px-6 lg:px-8 mx-auto max-w-xl">
   <div class="flex flex-col gap-2 mb-8">
-    <h1 class="font-resegrg text-4xl sm:text-5xl">
-      Registration
-    </h1>
-    <p class="text-2xl">
-      Already registered? <.link
-        navigate={~p"/log-in"}
-        class="font-semibold text-primary hover:underline"
-        phx-no-format
-      >Log in</.link> to your account now.
-    </p>
-  </div>
+    <h1 class="font-resegrg text-4xl sm:text-5xl">{gettext("Registo")}</h1>
 
-  <div class="alert alert-info">
-    <.icon name="hero-information-circle" class="size-6 shrink-0" />
-    <div>
-      <p>Event participation has a cost of <b class="font-semibold">5,00€</b>.</p>
-      <p>
-        This fee will be collected after team formation.
-      </p>
-    </div>
+    <p class="text-lg">
+      {gettext("Já tens conta?")}
+      <.link navigate={~p"/log-in"} class="font-semibold text-primary hover:underline">
+        {gettext("Iniciar sessão")}
+      </.link>
+    </p>
   </div>
 
   <.form
@@ -32,79 +20,79 @@
     <.input
       field={@form[:name]}
       type="text"
-      label="Full Name"
+      label={gettext("Nome")}
       autocomplete="name"
-      placeholder="John Doe"
       required
-      phx-mounted={JS.focus()}
     />
     <.input
       field={@form[:email]}
       type="email"
-      label="Email"
-      autocomplete="username"
-      placeholder="john.doe@example.com"
+      label={gettext("Email")}
+      autocomplete="email"
+      phx-debounce="blur"
       required
-    />
-    <.input
-      field={@form[:phone]}
-      type="text"
-      label="Phone"
-      autocomplete="tel"
-      placeholder="912345678"
-      required
-    />
-    <.input
-      field={@form[:age]}
-      type="number"
-      label="Age"
-      placeholder="18+"
-      required
-    />
-    <.input
-      field={@form[:course]}
-      type="text"
-      label="Course"
-      placeholder="Engenharia Informática"
-      required
-    />
-    <.input
-      field={@form[:university]}
-      type="text"
-      label="University"
-      placeholder="Universidade do Minho"
-      required
-    />
-    <.input
-      field={@form[:notes]}
-      type="textarea"
-      label="Notes"
-      placeholder="If you have any special needs, requests or dietary restrictions, please let us know."
     />
 
-    <.live_component
-      module={CVUploader}
-      id="cv-uploader"
-      uploaders={@uploads}
-      target={%JS{}}
-      is_optional
-    />
+    <input type="hidden" name={@form[:course].name} value={@course} />
 
-    <p class="flex flex-row">
+    <div :if={@course} class="fieldset mb-2">
+      <span class="label mb-2 tracking-wide font-jersey10">{gettext("Curso")}</span>
+      <div class="flex items-center justify-between gap-3 border-2 border-line bg-surface px-3 py-3">
+        <span id="chosen-course" class="text-sm text-foreground">{@course}</span>
+        <button
+          type="button"
+          phx-click="clear_course"
+          class="shrink-0 text-sm font-semibold text-primary underline cursor-pointer"
+        >
+          {gettext("Mudar")}
+        </button>
+      </div>
+    </div>
+
+    <div :if={!@course}>
       <.input
-        name="consent"
-        type="checkbox"
-        value={false}
-        label="I agree with the event regulations."
-        required
+        name="course_query"
+        id="course_query"
+        value={@course_query}
+        type="text"
+        label={gettext("Curso")}
+        placeholder={gettext("Escreve para procurar")}
+        autocomplete="off"
       />
+      <ul
+        id="course-options"
+        class="mb-2 max-h-60 overflow-y-auto border-2 border-line bg-surface"
+      >
+        <li :for={course <- @courses} class="border-b border-line last:border-b-0">
+          <button
+            type="button"
+            phx-click="pick_course"
+            phx-value-course={course}
+            class="w-full px-3 py-3 text-left text-sm text-foreground hover:bg-surface-hover cursor-pointer"
+          >
+            {course}
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <p :for={msg <- course_errors(@form)} id="course-error" class="mb-2 text-sm text-red-800">
+      {gettext("Curso")}: {msg}
     </p>
+
+    <.input
+      :if={@course == Courses.other()}
+      field={@form[:course_other]}
+      type="text"
+      label={gettext("Qual é o teu curso?")}
+      required
+    />
 
     <.button
       variant="primary"
-      phx-disable-with="Creating account..."
+      phx-disable-with={gettext("A criar conta...")}
       class="w-full mt-6"
-      text="Submit"
+      text={gettext("Criar conta")}
     />
   </.form>
 </div>

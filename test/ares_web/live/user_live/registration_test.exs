@@ -9,12 +9,17 @@ defmodule AresWeb.UserLive.RegistrationTest do
     :ok
   end
 
+  defp pick_course(lv, course) do
+    lv |> element("#course-options button", course) |> render_click()
+  end
+
   describe "Registration page" do
     test "renders registration page", %{conn: conn} do
       {:ok, _lv, html} = live(conn, ~p"/register")
 
-      assert html =~ "Registration"
-      assert html =~ "Log in"
+      assert html =~ "Registo"
+      assert html =~ "Iniciar sessão"
+      refute html =~ "5,00€"
     end
 
     test "redirects if already logged in", %{conn: conn} do
@@ -35,65 +40,89 @@ defmodule AresWeb.UserLive.RegistrationTest do
         |> element("#registration_form")
         |> render_change(user: %{"email" => "with spaces"})
 
-      assert result =~ "Registration"
-      assert result =~ "must have the @ sign and no spaces"
+      assert result =~ "indica um email válido"
+    end
+
+    test "searches courses ignoring accents", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/register")
+
+      html =
+        lv
+        |> element("#registration_form")
+        |> render_change(%{"user" => %{"name" => "Ana"}, "course_query" => "mecanica"})
+
+      assert html =~ "Licenciatura em Engenharia Mecânica"
+      refute html =~ "Licenciatura em Engenharia Civil"
     end
   end
 
   describe "register user" do
-    test "creates account but does not log in", %{conn: conn} do
+    test "creates a visitor with name, email and course", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/register")
-
       email = unique_user_email()
-      form = form(lv, "#registration_form", user: valid_user_attributes(email: email))
 
-      fi =
-        file_input(lv, "#registration_form", :cv, [
-          %{name: "cv.pdf", content: "dummy", type: "application/pdf"}
-        ])
-
-      render_upload(fi, "cv.pdf")
+      pick_course(lv, "Licenciatura em Engenharia Informática")
 
       {:ok, _lv, html} =
-        render_submit(form)
+        lv
+        |> form("#registration_form", user: %{name: "Ana", email: email})
+        |> render_submit()
         |> follow_redirect(conn, ~p"/log-in")
 
-      assert html =~
-               ~r/An email was sent to .*, please access it to confirm your account/
+      assert html =~ "Enviámos um email para"
+
+      user = Ares.Accounts.get_user_by_email(email)
+      assert user.course == "Licenciatura em Engenharia Informática"
+      assert user.team_id == nil
+    end
+
+    test "saves the typed course when Outro is picked", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/register")
+      email = unique_user_email()
+
+      pick_course(lv, "Outro")
+
+      lv
+      |> form("#registration_form",
+        user: %{name: "Ana", email: email, course_other: "Licenciatura em Física"}
+      )
+      |> render_submit()
+
+      assert Ares.Accounts.get_user_by_email(email).course == "Licenciatura em Física"
+    end
+
+    test "requires a course", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/register")
+
+      lv
+      |> form("#registration_form", user: %{name: "Ana", email: unique_user_email()})
+      |> render_submit()
+
+      assert has_element?(lv, "#course-error")
     end
 
     test "renders errors for duplicated email", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/register")
-
       user = user_fixture(%{email: "test@email.com"})
+
+      pick_course(lv, "Licenciatura em Engenharia Civil")
 
       result =
         lv
-        |> form("#registration_form",
-          user: %{"email" => user.email}
-        )
-        |> then(fn form ->
-          fi =
-            file_input(lv, "#registration_form", :cv, [
-              %{name: "cv.pdf", content: "dummy", type: "application/pdf"}
-            ])
-
-          render_upload(fi, "cv.pdf")
-          form
-        end)
+        |> form("#registration_form", user: %{name: "Ana", email: user.email})
         |> render_submit()
 
-      assert result =~ "has already been taken"
+      assert result =~ "este email já está registado"
     end
   end
 
   describe "registration navigation" do
-    test "redirects to login page when the Log in button is clicked", %{conn: conn} do
+    test "redirects to login page when the login link is clicked", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/register")
 
       {:ok, _login_live, login_html} =
         lv
-        |> element("main a", "Log in")
+        |> element("main a", "Iniciar sessão")
         |> render_click()
         |> follow_redirect(conn, ~p"/log-in")
 

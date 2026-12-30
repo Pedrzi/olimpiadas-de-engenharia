@@ -689,7 +689,7 @@ msgstr ""
 
 #: lib/ares_web/live/landing/home.html.heex:149
 #, elixir-autogen, elixir-format
-msgid "Complexo Desportivo da Universidade do Minho"
+msgid "Campus de Azurém da Universidade do Minho"
 msgstr ""
 
 #: lib/ares_web/live/landing/home.html.heex:214
@@ -867,4 +867,64 @@ msgstr ""
 #: lib/ares_web/live/app/companies.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "Ver empresa e ler QR"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Registo"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Já tens conta?"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Nome"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Email"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Curso"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Mudar"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Escreve para procurar"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Qual é o teu curso?"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "A criar conta..."
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Criar conta"
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Enviámos um email para %{email}. Abre o link para entrares na app."
+msgstr ""
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "As inscrições estão fechadas."
 msgstr ""

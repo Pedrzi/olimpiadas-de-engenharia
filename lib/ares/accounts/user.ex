@@ -16,6 +16,7 @@ defmodule Ares.Accounts.User do
     field :age, :integer
     field :course, :string
     field :university, :string
+    field :course_other, :string, virtual: true
     field :notes, :string
     field :type, Ecto.Enum, values: [:attendee, :staff, :admin, :judge], default: :attendee
     field :password, :string, virtual: true, redact: true
@@ -70,6 +71,34 @@ defmodule Ares.Accounts.User do
     )
     |> validate_number(:age, less_than_or_equal_to: 99, message: "must be a valid age")
     |> validate_email(opts)
+  end
+
+  @doc """
+  A changeset for people who register themselves (visitors): only name, email and course.
+
+  When the course is "Outro", the name typed in `:course_other` is what gets saved.
+  """
+  def visitor_changeset(user, attrs) do
+    user
+    |> cast(attrs, [:name, :email, :course, :course_other])
+    |> validate_required([:name, :email, :course], message: "campo obrigatório")
+    |> validate_length(:name, max: 100, message: "demasiado longo")
+    |> validate_format(:email, ~r/^[^@,;\s]+@[^@,;\s]+$/, message: "indica um email válido")
+    |> validate_length(:email, max: 160, message: "demasiado longo")
+    |> unique_constraint(:email, message: "este email já está registado")
+    |> validate_inclusion(:course, Ares.Courses.list(), message: "escolhe um curso da lista")
+    |> validate_other_course()
+  end
+
+  defp validate_other_course(changeset) do
+    if get_field(changeset, :course) == Ares.Courses.other() do
+      changeset
+      |> validate_required([:course_other], message: "campo obrigatório")
+      |> validate_length(:course_other, max: 100, message: "demasiado longo")
+      |> prepare_changes(&put_change(&1, :course, get_change(&1, :course_other)))
+    else
+      changeset
+    end
   end
 
   @doc """
