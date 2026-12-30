@@ -104,7 +104,12 @@ defmodule AresWeb.LocaleControllerTest do
     end
 
     test "switches /app/profile between Portuguese and English", %{conn: conn} do
-      user = user_fixture()
+      # The QR code only shows up for people in a team.
+      team = Ares.TeamsFixtures.team_fixture()
+
+      user =
+        user_fixture() |> Ecto.Changeset.change(team_id: team.id) |> Ares.Repo.update!()
+
       conn = log_in_user(conn, user)
 
       {:ok, _view, pt_html} = live(conn, ~p"/app/profile")

@@ -1,6 +1,8 @@
 defmodule AresWeb.AppLive.Tools do
   use AresWeb, :app_view
 
+  on_mount {AresWeb.UserAuth, :require_team}
+
   @impl true
   def mount(_params, _session, socket) do
     # Empréstimo de teste iniciado há 2 min (countdown de 10 min = 600 s)

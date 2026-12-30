@@ -15,5 +15,8 @@
   </div>
 
   <div class="max-w-[1600px] mx-auto w-full pb-20 md:pb-0"><.footer /></div>
-  <.bottom_nav current_path={assigns[:current_path]} />
+  <.bottom_nav
+    user={if @current_scope, do: @current_scope.user}
+    current_path={assigns[:current_path]}
+  />
 </div>

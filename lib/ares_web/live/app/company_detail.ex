@@ -1,6 +1,8 @@
 defmodule AresWeb.AppLive.CompanyDetail do
   use AresWeb, :app_view
 
+  on_mount {AresWeb.UserAuth, :require_authenticated}
+
   @impl true
   def mount(%{"id" => id}, _session, socket) do
     case Ares.Companies.get_company(id) do

@@ -1,6 +1,8 @@
 defmodule AresWeb.AppLive.Schedule do
   use AresWeb, :app_view
 
+  on_mount {AresWeb.UserAuth, :require_authenticated}
+
   alias Ares.Schedule
 
   @weekdays ~w(Seg Ter Qua Qui Sex Sáb Dom)

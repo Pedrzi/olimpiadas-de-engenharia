@@ -928,3 +928,13 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "As inscrições estão fechadas."
 msgstr ""
+
+#: lib/ares_web/navigation.ex
+#, elixir-autogen, elixir-format
+msgid "Perfil"
+msgstr ""
+
+#: lib/ares_web/live/app/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Tens conta de visitante. Se fazes parte de uma equipa, fala com a organização."
+msgstr ""
