@@ -16,10 +16,6 @@ defmodule AresWeb.Router do
 
   pipeline :api do
     plug :accepts, ["json"]
-
-    scope "/api", AresWeb do
-      post "/midas/:ares_api_key/webhook", MidasController, :handle_webhook
-    end
   end
 
   # Other scopes may use custom stacks.
@@ -71,12 +67,6 @@ defmodule AresWeb.Router do
         live "/app/cronograma", AppLive.Schedule, :index
         live "/app/empresas", AppLive.Companies, :index
         live "/app/empresas/:id", AppLive.CompanyDetail, :show
-
-        live "/app/team-formation", AppLive.TeamFormation, :index
-        live "/app/team-formation/join", AppLive.TeamFormation, :join
-        live "/app/team-formation/code", AppLive.TeamFormation, :code
-        live "/app/payment", AppLive.Payment, :index
-        live "/app/payment/:id", AppLive.PaymentStatus, :index
         live "/users/settings", UserLive.Settings, :edit
         live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
         live "/staff", StaffLive.Index, :index

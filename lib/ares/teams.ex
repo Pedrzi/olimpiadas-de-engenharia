@@ -6,7 +6,6 @@ defmodule Ares.Teams do
   import Ecto.Query, warn: false
   alias Ares.Repo
 
-  alias Ares.Accounts
   alias Ares.Teams.Team
 
   @doc """
@@ -36,33 +35,6 @@ defmodule Ares.Teams do
     |> order_by([t], asc: t.name)
     |> Repo.all()
     |> Repo.preload(:members)
-  end
-
-  @doc """
-  Returns the list of public teams that aren't full or have already paid.
-
-  ## Examples
-
-      iex> list_available_teams()
-      [%Team{}, ...]
-
-  """
-  def list_available_teams do
-    Team
-    |> where([t], t.public == true)
-    |> where([t], t.payment_status == :none)
-    |> join(:left, [t], m in assoc(t, :members))
-    |> group_by([t, _m], t.id)
-    |> having([_t, m], count(m.id) < 5)
-    |> preload(:members)
-    |> Repo.all()
-  end
-
-  def list_teams_pending_payment do
-    Team
-    |> where([t], t.payment_status in [:none, :started])
-    |> preload(:leader)
-    |> Repo.all()
   end
 
   @doc """
@@ -183,40 +155,6 @@ defmodule Ares.Teams do
   """
   def change_team(%Team{} = team, attrs \\ %{}) do
     Team.registration_changeset(team, attrs)
-  end
-
-  def create_and_join_team(user, team_params) do
-    code = generate_random_code()
-
-    Repo.transaction(fn ->
-      with {:ok, team} <-
-             register_team(Map.put(team_params, "code", code) |> Map.put("leader_id", user.id)),
-           {:ok, _user} <- Accounts.update_user_team(user, %{team_id: team.id}) do
-        {:ok, team}
-      else
-        error -> Repo.rollback(error)
-      end
-    end)
-  end
-
-  defp generate_random_code do
-    :crypto.strong_rand_bytes(4)
-    |> Base.encode32(padding: false)
-    |> binary_part(0, 6)
-  end
-
-  def add_user_to_team_by_code(user, code) do
-    case Repo.get_by(Team, code: code) |> Repo.preload(:members) do
-      nil ->
-        {:error, :not_found}
-
-      team ->
-        if length(team.members) < 5 and team.payment_status == :none do
-          Accounts.update_user_team(user, %{team_id: team.id})
-        else
-          {:error, :unavailable}
-        end
-    end
   end
 
   @doc """

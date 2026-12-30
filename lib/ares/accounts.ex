@@ -463,21 +463,4 @@ defmodule Ares.Accounts do
       end
     end)
   end
-
-  def notify_users_with_no_team do
-    attendees = list_attendees_without_team()
-
-    Enum.each(attendees, fn attendee ->
-      UserNotifier.deliver_team_reminder(attendee)
-    end)
-  end
-
-  def notify_team_with_no_payment do
-    teams =
-      Ares.Teams.list_teams_pending_payment()
-
-    Enum.each(teams, fn team ->
-      UserNotifier.deliver_team_payment_reminder(team)
-    end)
-  end
 end

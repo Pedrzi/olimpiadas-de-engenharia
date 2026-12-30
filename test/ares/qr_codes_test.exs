@@ -20,10 +20,12 @@ defmodule Ares.QrCodesTest do
                }}} = QrCodes.decode_qr("  #{token}  ")
     end
 
-    test "decodes oe_user, oe_company and oe_tool JSON payloads" do
-      assert {:ok, {:participant, %{user_id: "u1", team_id: "t1"}}} =
-               QrCodes.decode_qr(~s({"type":"oe_user","user_id":"u1","team_id":"t1"}))
+    test "does not accept an unsigned participant code" do
+      code = ~s({"type":"oe_user","user_id":"u1","team_id":"t1"})
+      assert {:ok, {:raw, ^code}} = QrCodes.decode_qr(code)
+    end
 
+    test "decodes oe_company and oe_tool JSON payloads" do
       assert {:ok, {:company, %{qr_secret: "sec-123"}}} =
                QrCodes.decode_qr(~s({"type":"oe_company","qr_secret":"sec-123"}))
 

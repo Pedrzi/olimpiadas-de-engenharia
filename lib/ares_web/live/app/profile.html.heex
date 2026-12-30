@@ -13,74 +13,14 @@
     </div>
   </div>
 
-  <%= if @user.team && @user.team.leader_id == @user.id && length(@user.team.members) >= 2 do %>
-    <div
-      :if={@user.team.payment_status in [:none, :started]}
-      class="mb-8 p-4 bg-green-900 border border-green-700 rounded-lg text-green-100 flex flex-row items-center justify-center gap-4 font-inter"
-    >
-      <.icon name="hero-banknotes" class="w-12 text-green-300" />
-      <span class="text-sm">
-        {gettext("Como líder de equipa, podes avançar para o pagamento")} <b>{gettext("apenas quando a tua equipa estiver totalmente formada")}</b>. {gettext(
-          "Conclui o pagamento da tua equipa"
-        )} <.link patch={~p"/app/payment"} class="underline font-bold">
-          {gettext("aqui")}
-        </.link>. {gettext(
-          "As equipas que não concluírem o pagamento até ao prazo perderão a sua vaga."
-        )}
-      </span>
-    </div>
-  <% end %>
-
   <%= if @user.team do %>
     <div class="font-inter mb-8">
       <h2 class="text-3xl font-jersey10">{gettext("Membro de")}</h2>
 
       <div class="mb-6 pb-6 border-b border-line">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-          <div class="mb-4 md:mb-0">
-            <h3 class="text-3xl font-jersey10 mb-2">{@user.team.name}</h3>
+        <h3 class="text-3xl font-jersey10 mb-2">{@user.team.name}</h3>
 
-            <p class="text-lg text-foreground">{@user.team.description}</p>
-          </div>
-
-          <div :if={@user.team.payment_status == :paid}>
-            <div class="font-inter text-green-400 flex flex-row items-center gap-2 text-xl">
-              <.icon name="hero-check-circle" class="w-6 h-6" />
-              <span class="font-bold">{gettext("Pago")}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-surface rounded px-4 py-2 inline-block text-xl font-jersey10">
-          <span class="text-muted">{gettext("Código da Equipa:")}</span>
-          <span class="text-foreground">{@user.team.code}</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div>
-          <p class="text-sm text-muted mb-1">{gettext("Nível de Experiência")}</p>
-
-          <p class="font-bold text-foreground capitalize text-lg">
-            {@user.team.experience_level}
-          </p>
-        </div>
-
-        <div>
-          <p class="text-sm text-muted mb-1">{gettext("Membros")}</p>
-
-          <p class="font-bold text-foreground text-lg flex flex-row gap-4">
-            {length(@user.team.members)}/5
-            <span
-              :if={length(@user.team.members) < 2}
-              class="text-xs flex flex-row items-center gap-2"
-            >
-              <.icon name="hero-exclamation-triangle" class="w-8" /> {gettext(
-                "Para a tua equipa ser válida, são necessários 2 ou mais membros."
-              )}
-            </span>
-          </p>
-        </div>
+        <p class="text-lg text-foreground">{@user.team.description}</p>
       </div>
 
       <div>
