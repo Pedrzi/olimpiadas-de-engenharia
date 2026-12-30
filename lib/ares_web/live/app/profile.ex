@@ -26,14 +26,12 @@ defmodule AresWeb.AppLive.Profile do
      |> assign(user: Map.put(user, :team, team))
      |> assign(:current_path, "/app/profile")
      |> assign_form(changeset)
-     |> assign(:cv_uploading, false)
-     |> assign(:cv_upload_error, nil)
+     |> assign(:rgpd_accepted, false)
      |> allow_upload(:cv,
-       accept: ~w(.pdf .doc .docx .txt .md .rtf),
+       accept: ~w(.pdf),
        max_entries: 1,
        max_file_size: 5_000_000,
-       auto_upload: true,
-       progress: &handle_progress/3
+       auto_upload: true
      )}
   end
 
@@ -53,87 +51,79 @@ defmodule AresWeb.AppLive.Profile do
   end
 
   @impl true
-  def handle_event("cancel-upload", %{"ref" => ref} = _params, socket) do
-    {:noreply, socket |> cancel_upload(:cv, ref) |> assign(:cv_upload_error, nil)}
+  def handle_event("cancel-upload", %{"ref" => ref}, socket) do
+    {:noreply, cancel_upload(socket, :cv, ref)}
   end
 
   @impl true
-  def handle_event("validate", %{"_target" => _} = _params, socket) do
-    upload_errors = upload_errors(socket.assigns.uploads.cv) || []
-    {:noreply, socket |> assign(:cv_upload_error, upload_errors)}
+  def handle_event("validate", params, socket) do
+    {:noreply, assign(socket, :rgpd_accepted, params["rgpd_accepted"] == "true")}
   end
 
-  def handle_event("save", _params, socket) do
+  def handle_event("save", params, socket) do
+    upload = socket.assigns.uploads.cv
+
+    cond do
+      params["rgpd_accepted"] != "true" ->
+        {:noreply,
+         put_flash(socket, :error, gettext("Aceita a autorização RGPD antes de guardar o CV."))}
+
+      upload.entries == [] ->
+        {:noreply, put_flash(socket, :error, gettext("Seleciona primeiro um ficheiro PDF."))}
+
+      not cv_valid?(upload) ->
+        {:noreply,
+         put_flash(socket, :error, gettext("O CV tem de ser um PDF com 5 MB no máximo."))}
+
+      cv_uploading?(upload) ->
+        {:noreply,
+         put_flash(
+           socket,
+           :error,
+           gettext("O carregamento do CV ainda está em curso. Por favor aguarda.")
+         )}
+
+      true ->
+        save_cv(socket)
+    end
+  end
+
+  defp save_cv(socket) do
     user = socket.assigns.user
 
-    if socket.assigns.cv_uploading do
-      {:noreply,
-       socket
-       |> put_flash(
-         :error,
-         gettext("O carregamento do CV ainda está em curso. Por favor aguarda.")
-       )}
-    else
-      case consume_pdf_data(socket, {:ok, user}) do
-        {:ok, %Accounts.User{} = updated_user} ->
-          {:noreply,
-           socket
-           |> assign(user: updated_user)
-           |> put_flash(:info, gettext("CV carregado com sucesso."))}
-
-        {:ok, _} ->
-          {:noreply, put_flash(socket, :info, gettext("Nada para carregar."))}
-
-        {:error, reason} ->
-          {:noreply,
-           put_flash(
-             socket,
-             :error,
-             gettext("Falha ao carregar o CV: %{reason}", reason: inspect(reason))
-           )}
-      end
-    end
-  end
-
-  defp consume_pdf_data(socket, {:ok, user}) do
-    result =
+    results =
       consume_uploaded_entries(socket, :cv, fn %{path: path}, entry ->
-        Accounts.update_user_cv(user, %{
-          "cv" => %Plug.Upload{
-            content_type: entry.client_type,
-            filename: entry.client_name,
-            path: path
-          }
-        })
+        {:ok,
+         Accounts.update_user_cv(user, %{
+           "cv" => %Plug.Upload{
+             content_type: entry.client_type,
+             filename: entry.client_name,
+             path: path
+           }
+         })}
       end)
 
-    case result do
-      [] ->
-        {:ok, user}
-
-      [error: reason] ->
-        {:error, reason}
-
-      [updated_user] ->
-        {:ok, updated_user}
+    case results do
+      [{:ok, %User{} = updated_user}] ->
+        {:noreply,
+         socket
+         |> assign(user: updated_user, rgpd_accepted: false)
+         |> put_flash(:info, gettext("CV carregado com sucesso."))}
 
       _ ->
-        {:ok, socket}
+        {:noreply,
+         put_flash(socket, :error, gettext("Não foi possível guardar o CV. Tenta novamente."))}
     end
   end
 
-  defp consume_pdf_data(_socket, result) do
-    result
-  end
+  defp cv_ready?(upload),
+    do: upload.entries != [] and cv_valid?(upload) and not cv_uploading?(upload)
 
-  def handle_progress(:cv, entry, socket) do
-    uploading = entry.progress < 100
-    errors = upload_errors(socket.assigns.uploads.cv) || []
+  defp cv_uploading?(upload), do: Enum.any?(upload.entries, &(&1.progress < 100))
 
-    {:noreply,
-     socket
-     |> assign(:cv_uploading, uploading)
-     |> assign(:cv_upload_error, if(errors == [], do: nil, else: errors))}
+  defp cv_valid?(upload) do
+    upload_errors(upload) == [] and
+      Enum.all?(upload.entries, &(upload_errors(upload, &1) == []))
   end
 
   defp assign_form(socket, %Ecto.Changeset{} = changeset) do

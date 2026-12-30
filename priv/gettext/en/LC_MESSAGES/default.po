@@ -948,3 +948,48 @@ msgstr "All"
 #, elixir-autogen, elixir-format
 msgid "Olimpíadas"
 msgstr "Olympics"
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "Aceita a autorização RGPD antes de guardar o CV."
+msgstr "Accept the GDPR consent before saving your CV."
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "Seleciona primeiro um ficheiro PDF."
+msgstr "Choose a PDF file first."
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "O CV tem de ser um PDF com 5 MB no máximo."
+msgstr "Your CV must be a PDF of up to 5 MB."
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "Não foi possível guardar o CV. Tenta novamente."
+msgstr "Your CV could not be saved. Please try again."
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "Autorizo, nos termos do RGPD, o armazenamento do meu CV em PDF e a sua partilha com as empresas que eu visitar no Dia do Emprego. A organização guarda o CV até 1 mês depois do evento e apaga-o a seguir."
+msgstr "I consent, under the GDPR, to my CV being stored as a PDF and shared with the companies I visit during the Job Fair. The organisers keep the CV for up to 1 month after the event and then delete it."
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "Apenas PDF (máx. 5 MB)"
+msgstr "PDF only (max. 5 MB)"
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "O ficheiro ultrapassa o limite de 5 MB."
+msgstr "The file is larger than 5 MB."
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "Só são aceites ficheiros PDF."
+msgstr "Only PDF files are accepted."
+
+#: lib/ares_web/live/app/profile.ex
+#, elixir-autogen, elixir-format
+msgid "Não foi possível validar o ficheiro."
+msgstr "The file could not be validated."

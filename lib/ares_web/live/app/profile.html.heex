@@ -107,20 +107,27 @@
         id="cv-uploader"
         uploaders={@uploads}
       />
+      <label class="flex items-start gap-3 rounded-xl bg-surface border border-line p-3.5 cursor-pointer">
+        <input
+          type="checkbox"
+          name="rgpd_accepted"
+          value="true"
+          checked={@rgpd_accepted}
+          class="mt-0.5 size-4 rounded border-line accent-primary shrink-0 cursor-pointer"
+        />
+        <span class="text-xs text-foreground leading-relaxed">
+          {gettext(
+            "Autorizo, nos termos do RGPD, o armazenamento do meu CV em PDF e a sua partilha com as empresas que eu visitar no Dia do Emprego. A organização guarda o CV até 1 mês depois do evento e apaga-o a seguir."
+          )}
+        </span>
+      </label>
       <.button
         variant="primary"
         phx-disable-with={gettext("A guardar...")}
         class="w-full mt-6"
-        disabled={@cv_uploading || @cv_upload_error}
+        disabled={!@rgpd_accepted || !cv_ready?(@uploads.cv)}
         text={gettext("Guardar")}
       />
-      <%= if @cv_upload_error do %>
-        <p class="text-sm text-primary mt-2">
-          {gettext(
-            "Ocorreu um problema com o CV carregado. Por favor, remove-o e volta a carregar ou tenta outro ficheiro."
-          )}
-        </p>
-      <% end %>
     </.form>
   </div>
 </div>
