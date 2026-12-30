@@ -1,11 +1,11 @@
 defmodule Ares.Uploaders.CV do
   @moduledoc """
-  Uploader for profile pictures.
+  Uploader for CVs. Only PDF files are accepted.
   """
   use Ares.Uploader
 
   @versions [:original]
-  @extension_whitelist ~w(.pdf .doc .docx .txt .md .rtf)
+  @extension_whitelist ~w(.pdf)
 
   def validate({file, _}) do
     file_extension = file.file_name |> Path.extname() |> String.downcase()

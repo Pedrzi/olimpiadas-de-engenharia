@@ -34,7 +34,7 @@ defmodule AresWeb.Components.CVUploader do
           </div>
           
           <p class="mt-1 text-xs text-subtle">
-            {gettext("PDF, DOC, DOCX, TXT, MD, RTF (máx. 5MB)")}
+            {gettext("Apenas PDF (máx. 5 MB)")}
           </p>
           
           <%= if @is_optional do %>
@@ -51,7 +51,7 @@ defmodule AresWeb.Components.CVUploader do
             <div class="rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
               <div class="flex items-center gap-2">
                 <.icon name="hero-exclamation-circle" class="h-4 w-4 shrink-0" />
-                <span>{Phoenix.Naming.humanize(err)}</span>
+                <span>{error_message(err)}</span>
               </div>
             </div>
           <% end %>
@@ -108,4 +108,8 @@ defmodule AresWeb.Components.CVUploader do
   def update(assigns, socket) do
     {:ok, socket |> assign(Map.put_new(assigns, :is_optional, false))}
   end
+
+  defp error_message(:too_large), do: gettext("O ficheiro ultrapassa o limite de 5 MB.")
+  defp error_message(:not_accepted), do: gettext("Só são aceites ficheiros PDF.")
+  defp error_message(_), do: gettext("Não foi possível validar o ficheiro.")
 end
