@@ -9,6 +9,7 @@ defmodule AresWeb.Components.Navbar do
 
   alias Ares.Accounts.User
   alias Ares.Event
+  alias AresWeb.Navigation
 
   @doc """
   Renders the top navigation header. Primary app links are hidden on mobile because
@@ -37,43 +38,13 @@ defmodule AresWeb.Components.Navbar do
       <div class="flex items-center gap-3 sm:gap-5">
         <nav aria-label={gettext("Navegação")}>
           <ul class="hidden md:flex items-center gap-4 lg:gap-6">
-            <li>
+            <li :for={item <- top_items(@user)}>
               <.link
                 class="hover:text-primary group-data-[over-hero=true]/header:text-white group-data-[over-hero=true]/header:hover:text-cyan-200 transition-colors"
-                navigate={@user && "/app/equipa"}
-                href="/app/equipa"
+                navigate={@user && item.path}
+                href={item.path}
               >
-                {gettext("Equipa")}
-              </.link>
-            </li>
-
-            <li>
-              <.link
-                class="hover:text-primary group-data-[over-hero=true]/header:text-white group-data-[over-hero=true]/header:hover:text-cyan-200 transition-colors"
-                navigate={@user && "/app/cronograma"}
-                href="/app/cronograma"
-              >
-                {gettext("Cronograma")}
-              </.link>
-            </li>
-
-            <li>
-              <.link
-                class="hover:text-primary group-data-[over-hero=true]/header:text-white group-data-[over-hero=true]/header:hover:text-cyan-200 transition-colors"
-                navigate={@user && "/app/empresas"}
-                href="/app/empresas"
-              >
-                {gettext("Dia do Emprego")}
-              </.link>
-            </li>
-
-            <li>
-              <.link
-                class="hover:text-primary group-data-[over-hero=true]/header:text-white group-data-[over-hero=true]/header:hover:text-cyan-200 transition-colors"
-                navigate={@user && "/app/ferramentas"}
-                href="/app/ferramentas"
-              >
-                {gettext("Ferramentas")}
+                {item.label}
               </.link>
             </li>
           </ul>
@@ -167,6 +138,17 @@ defmodule AresWeb.Components.Navbar do
       </div>
     </header>
     """
+  end
+
+  # The staff panel has its own button and the profile lives in the avatar menu.
+  defp top_items(user) do
+    user
+    |> Navigation.items()
+    |> Enum.reject(&(&1.key in [:staff, :profile]))
+    |> Enum.map(fn
+      %{key: :companies} = item -> %{item | label: gettext("Dia do Emprego")}
+      item -> item
+    end)
   end
 
   attr :locale, :string, default: "pt"

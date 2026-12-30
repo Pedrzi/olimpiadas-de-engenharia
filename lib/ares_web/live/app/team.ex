@@ -1,6 +1,8 @@
 defmodule AresWeb.AppLive.Team do
   use AresWeb, :app_view
 
+  on_mount {AresWeb.UserAuth, :require_team}
+
   alias Ares.Accounts
   alias Ares.Accounts.User
   import AresWeb.Components.QrCode

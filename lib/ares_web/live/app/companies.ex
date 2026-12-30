@@ -1,6 +1,8 @@
 defmodule AresWeb.AppLive.Companies do
   use AresWeb, :app_view
 
+  on_mount {AresWeb.UserAuth, :require_authenticated}
+
   @impl true
   def mount(_params, _session, socket) do
     companies = Ares.Companies.list_companies()

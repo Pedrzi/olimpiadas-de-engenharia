@@ -928,3 +928,13 @@ msgstr "We sent an email to %{email}. Open the link to enter the app."
 #, elixir-autogen, elixir-format
 msgid "As inscrições estão fechadas."
 msgstr "Registration is closed."
+
+#: lib/ares_web/navigation.ex
+#, elixir-autogen, elixir-format
+msgid "Perfil"
+msgstr "Profile"
+
+#: lib/ares_web/live/app/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Tens conta de visitante. Se fazes parte de uma equipa, fala com a organização."
+msgstr "You have a visitor account. If you are part of a team, talk to the organisers."

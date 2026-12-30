@@ -40,7 +40,7 @@ defmodule AresWeb.UserAuth do
 
     conn
     |> create_or_extend_session(user, params)
-    |> redirect(to: user_return_to || signed_in_path(conn))
+    |> redirect(to: user_return_to || after_log_in_path(conn, user))
   end
 
   @doc """
@@ -274,6 +274,21 @@ defmodule AresWeb.UserAuth do
     end
   end
 
+  # Team pages only make sense for participants. Staff and visitors go to their own home page.
+  def on_mount(:require_team, params, session, socket) do
+    case on_mount(:require_authenticated, params, session, socket) do
+      {:cont, %{assigns: %{current_scope: %{user: user}}} = socket} ->
+        if AresWeb.Navigation.kind(user) == :participant do
+          {:cont, socket}
+        else
+          {:halt, Phoenix.LiveView.redirect(socket, to: AresWeb.Navigation.home_path(user))}
+        end
+
+      halt ->
+        halt
+    end
+  end
+
   def on_mount(:require_sudo_mode, _params, session, socket) do
     socket = mount_current_scope(socket, session)
 
@@ -307,6 +322,14 @@ defmodule AresWeb.UserAuth do
   end
 
   def signed_in_path(_), do: ~p"/"
+
+  # Someone who was already logged in is confirming their identity, not entering the app.
+  defp after_log_in_path(conn, user) do
+    case conn.assigns[:current_scope] do
+      %Scope{user: %Accounts.User{}} -> signed_in_path(conn)
+      _ -> AresWeb.Navigation.home_path(user)
+    end
+  end
 
   @doc """
   Plug for routes that require the user to be authenticated.

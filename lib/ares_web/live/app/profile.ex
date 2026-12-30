@@ -24,6 +24,7 @@ defmodule AresWeb.AppLive.Profile do
     {:ok,
      socket
      |> assign(user: Map.put(user, :team, team))
+     |> assign(:current_path, "/app/profile")
      |> assign_form(changeset)
      |> assign(:cv_uploading, false)
      |> assign(:cv_upload_error, nil)

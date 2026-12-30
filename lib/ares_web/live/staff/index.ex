@@ -20,6 +20,7 @@ defmodule AresWeb.StaffLive.Index do
     {:ok,
      socket
      |> assign(:current_user, current_user)
+     |> assign(:current_path, "/staff")
      |> assign(:materials, mock_materials())
      |> assign(:recent_sales, [])
      |> assign(:tools, mock_tools())
