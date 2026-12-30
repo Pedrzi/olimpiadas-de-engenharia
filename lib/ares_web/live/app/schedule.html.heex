@@ -3,6 +3,24 @@
     <h1 class="text-4xl sm:text-5xl font-jersey10 text-foreground mb-2">Cronograma</h1>
     
     <p class="text-sm text-muted">Acompanha tudo o que acontece nas OE.</p>
+    <div id="schedule-filter" class="flex flex-wrap gap-2 mt-4" role="group">
+      <button
+        :for={{value, label} <- filters()}
+        type="button"
+        phx-click="select_filter"
+        phx-value-filter={value}
+        aria-pressed={to_string(@filter == value)}
+        class={[
+          "px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-colors",
+          if(@filter == value,
+            do: "bg-primary/10 text-primary border-primary",
+            else: "bg-surface text-muted border-line hover:bg-surface-hover"
+          )
+        ]}
+      >
+        {label}
+      </button>
+    </div>
   </div>
   
   <div
@@ -46,7 +64,9 @@
     :if={@day_events == []}
     class="bg-surface border border-line rounded-xl p-6 text-center text-sm text-muted"
   >
-    Ainda não há atividades neste dia.
+    {if @filter == "all",
+      do: "Ainda não há atividades neste dia.",
+      else: "Não há atividades deste tipo neste dia."}
   </div>
   
   <ol>
