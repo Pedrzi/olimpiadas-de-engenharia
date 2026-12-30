@@ -165,6 +165,20 @@ defmodule Ares.Accounts do
   end
 
   @doc """
+  Registers someone who signs up on their own. They are always visitors, with no team.
+  """
+  def register_visitor(attrs) do
+    %User{}
+    |> User.visitor_changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for the visitor registration form.
+  """
+  def change_visitor(user, attrs \\ %{}), do: User.visitor_changeset(user, attrs)
+
+  @doc """
   Updates a user's CV.
 
   ## Examples

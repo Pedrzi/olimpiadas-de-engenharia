@@ -90,7 +90,7 @@ defmodule AresWeb.UserLive.LoginTest do
         |> render_click()
         |> follow_redirect(conn, ~p"/register")
 
-      assert login_html =~ "Register"
+      assert login_html =~ "Criar conta"
     end
   end
 

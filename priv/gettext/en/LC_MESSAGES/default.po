@@ -689,8 +689,8 @@ msgstr "The Engineering Olympics are a"
 
 #: lib/ares_web/live/landing/home.html.heex:149
 #, elixir-autogen, elixir-format
-msgid "Complexo Desportivo da Universidade do Minho"
-msgstr "Sports Complex of the University of Minho"
+msgid "Campus de Azurém da Universidade do Minho"
+msgstr "Azurém Campus of the University of Minho"
 
 #: lib/ares_web/live/landing/home.html.heex:214
 #: lib/ares_web/live/landing/home.html.heex:224
@@ -868,3 +868,63 @@ msgstr "Staff"
 #, elixir-autogen, elixir-format
 msgid "Ver empresa e ler QR"
 msgstr "View company & scan QR"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Registo"
+msgstr "Sign up"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Já tens conta?"
+msgstr "Already have an account?"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Nome"
+msgstr "Name"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Email"
+msgstr "Email"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Curso"
+msgstr "Course"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Mudar"
+msgstr "Change"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Escreve para procurar"
+msgstr "Type to search"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Qual é o teu curso?"
+msgstr "What is your course?"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "A criar conta..."
+msgstr "Creating account..."
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Criar conta"
+msgstr "Create account"
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "Enviámos um email para %{email}. Abre o link para entrares na app."
+msgstr "We sent an email to %{email}. Open the link to enter the app."
+
+#: lib/ares_web/live/user/registration.html.heex
+#, elixir-autogen, elixir-format
+msgid "As inscrições estão fechadas."
+msgstr "Registration is closed."
